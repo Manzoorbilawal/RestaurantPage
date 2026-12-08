@@ -1,0 +1,28 @@
+import { NavLink } from "react-router-dom";
+import { site } from "../site.js";
+
+export default function Footer() {
+  return (
+    <footer>
+      <div>
+        <p>
+          <b>{site.name}</b><br />
+          {site.address[0]}<br />
+          {site.address[1]}<br />
+          CVR {site.cvr}
+        </p>
+      </div>
+      <div>
+        <NavLink to="/privatliv">Privatlivspolitik</NavLink><br />
+        <NavLink to="/cookies">Cookies</NavLink><br />
+        <NavLink to="/handelsbetingelser">Handelsbetingelser</NavLink>
+      </div>
+      <div>
+        <p>© 2026 mymenu.dk. Alle rettigheder forbeholdes.</p>
+        <a className="kontrol" href="https://www.findsmiley.dk" target="_blank" rel="noopener">
+          <img src="/images/kontrol.gif" alt="Se kontrol rapport" />
+        </a>
+      </div>
+    </footer>
+  );
+}
