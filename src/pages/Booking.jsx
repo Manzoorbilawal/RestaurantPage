@@ -26,11 +26,11 @@ export default function Booking() {
   return (
     <Layout
       light
-      title={showTable ? "Bestil bord | Retro Shawarma" : "Arrangement | Retro Shawarma"}
+      title={showTable ? `Bestil bord | ${site.name}` : `Arrangement | ${site.name}`}
       description={
         showTable
-          ? "Bestil bord eller send en forespørgsel om arrangement hos Retro Shawarma, Vestergade 33C, 7100 Vejle."
-          : "Arrangement for 20 eller flere hos Retro Shawarma, Vestergade 33C, 7100 Vejle."
+          ? `Bestil bord eller send en forespørgsel om arrangement hos ${site.name}, Vestergade 33C, 7100 Vejle.`
+          : `Arrangement for 20 eller flere hos ${site.name}, Vestergade 33C, 7100 Vejle.`
       }
     >
       <main className="booking-wrap" id="indhold">
@@ -148,7 +148,7 @@ export default function Booking() {
                 </label>
               </div>
               <label className="field">Hvad vil I bestille fra menuen?
-                <textarea name="menu" rows="4" maxLength="1000" placeholder="20 klassiske shawarmaer, fritter og sodavand"></textarea>
+                <textarea name="menu" rows="4" maxLength="1000" placeholder="20 shawarmaer, pizzaer og grillmad"></textarea>
               </label>
             </InquiryForm>
           </div>

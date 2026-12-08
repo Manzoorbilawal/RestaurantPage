@@ -4,7 +4,7 @@ import { bookingLabel, site } from "../site.js";
 export default function Nav() {
   return (
     <nav>
-      <Link className="brand" to="/">Retro Shawarma</Link>
+      <Link className="brand" to="/">{site.name}</Link>
       <div className="nav-links">
         <Link to={{ pathname: "/", hash: "om-os" }}>Om os</Link>
         <Link to={{ pathname: "/", hash: "galleri" }}>Galleri</Link>

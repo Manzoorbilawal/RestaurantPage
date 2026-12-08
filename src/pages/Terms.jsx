@@ -3,10 +3,10 @@ import { site } from "../site.js";
 
 export default function Terms() {
   return (
-    <Layout title="Handelsbetingelser | Retro Shawarma" description="Handelsbetingelser for Retro Shawarma, Vestergade 33C, 7100 Vejle.">
+    <Layout title={`Handelsbetingelser | ${site.name}`} description={`Handelsbetingelser for ${site.name}, Vestergade 33C, 7100 Vejle.`}>
       <article className="prose" id="indhold">
         <h1>Handelsbetingelser</h1>
-        <p>Retro Shawarma, Vestergade 33C, 7100 Vejle. Mad betales ved afhentning eller levering, medmindre vi har aftalt noget andet skriftligt.</p>
+        <p>{site.name}, Vestergade 33C, 7100 Vejle. Mad betales ved afhentning eller levering, medmindre vi har aftalt noget andet skriftligt.</p>
         {site.tableBooking && (
           <p>En bordbestilling er en forespørgsel på op til 8 personer. Bordet er først reserveret, når vi har bekræftet det. Er I flere, så brug formularen til arrangement.</p>
         )}

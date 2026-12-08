@@ -3,10 +3,10 @@ import { site } from "../site.js";
 
 export default function Privacy() {
   return (
-    <Layout title="Privatlivspolitik | Retro Shawarma" description="Privatlivspolitik for Retro Shawarma, Vestergade 33C, 7100 Vejle.">
+    <Layout title={`Privatlivspolitik | ${site.name}`} description={`Privatlivspolitik for ${site.name}, Vestergade 33C, 7100 Vejle.`}>
       <article className="prose" id="indhold">
         <h1>Privatlivspolitik</h1>
-        <p>Retro Shawarma, Vestergade 33C, 7100 Vejle, er ansvarlig for de oplysninger, du selv skriver til os.</p>
+        <p>{site.name}, Vestergade 33C, 7100 Vejle, er ansvarlig for de oplysninger, du selv skriver til os.</p>
         <p>
           I formularen beder vi om navn, telefon og e-mail, så vi kan {site.tableBooking ? "bekræfte et bord eller svare på et arrangement" : "svare på et arrangement"}. Ved levering beder vi også om adresse. Firma og CVR er frivilligt.
         </p>

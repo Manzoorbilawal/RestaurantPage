@@ -3,7 +3,7 @@ import { site } from "../site.js";
 
 export default function Cookies() {
   return (
-    <Layout title="Cookies | Retro Shawarma" description="Cookies på Retro Shawarmas hjemmeside.">
+    <Layout title={`Cookies | ${site.name}`} description={`Cookies på ${site.name}s hjemmeside.`}>
       <article className="prose" id="indhold">
         <h1>Cookies</h1>
         <p>Selve siden sætter ingen cookies. Vi bruger hverken statistik eller reklamer.</p>

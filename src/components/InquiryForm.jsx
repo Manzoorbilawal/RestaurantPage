@@ -40,7 +40,7 @@ export default function InquiryForm({ kind, thanksTitle, thanksText, submitLabel
     setSending(true);
     const data = Object.fromEntries(new FormData(event.currentTarget).entries());
     const payload = {
-      _subject: `${kind} – Retro Shawarma`,
+      _subject: `${kind} – ${site.name}`,
       _template: "table",
       _captcha: "false",
       _replyto: data.email,

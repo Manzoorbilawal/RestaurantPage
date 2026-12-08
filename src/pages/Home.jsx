@@ -28,15 +28,15 @@ const bars = [
 export default function Home() {
   return (
     <Layout
-      title="Retro Shawarma | Vestergade, Vejle"
-      description="Retro Shawarma på Vestergade 33C i Vejle. Shawarma, varme aftener og arrangementer."
+      title={`${site.name} | Vestergade, Vejle`}
+      description={`${site.name} på Vestergade 33C i Vejle. Shawarma, pizza, grillmad og arrangementer.`}
     >
       <header className="hero" id="indhold">
         <div className="hero-media">
           <img src="/images/background.jpeg" alt="" />
         </div>
         <h1>God mad, varme aftener</h1>
-        <p>Nyskåret kød, frisk salat og varme lamper. Shawarma på Vestergade, når Vejle skal have noget ordentligt i hånden.</p>
+        <p>Nyskåret kød, frisk salat og varme lamper. Shawarma, pizza og grillmad på Vestergade, når Vejle skal have noget ordentligt i hånden.</p>
         <div className="actions">
           <a className="btn btn-fill" href={site.orderUrl}>Bestil mad</a>
           {site.tableBooking && <Link className="btn" to="/arrangement">Bestil bord</Link>}
@@ -66,7 +66,7 @@ export default function Home() {
       <section className="about" id="om-os">
         <div className="about-inner">
           <h2>Om os</h2>
-          <p>Retro Shawarma ligger på Vestergade 33C, hvor spyddene kører bag ruden og brødet bliver lunt, mens du venter. Vi er stedet til en sen shawarma efter byen, en hurtig frokost eller en bakke til hele bordet. Prøv klassikeren med hvidløg og chili, eller kyllingen med salat og pickles.</p>
+          <p>{site.name} ligger på Vestergade 33C, hvor spyddene kører bag ruden og ovnen er varm, mens du venter. Vi er stedet til shawarma, pizza og grillmad — en sen bid efter byen, en hurtig frokost eller en bakke til hele bordet.</p>
         </div>
       </section>
 
@@ -119,7 +119,7 @@ export default function Home() {
 
       <section className="find" id="find-os">
         <div className="map">
-          <iframe title="Kort over Retro Shawarma, Vestergade 33C, 7100 Vejle" src={site.mapEmbed} loading="lazy"></iframe>
+          <iframe title={`Kort over ${site.name}, Vestergade 33C, 7100 Vejle`} src={site.mapEmbed} loading="lazy"></iframe>
         </div>
         <div className="find-copy">
           <h2>Find os</h2>
