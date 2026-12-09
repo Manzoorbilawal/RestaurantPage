@@ -43,12 +43,11 @@ export default function Home() {
         </div>
       </header>
 
-      <section className="intro">
-        <p>Uanset om du er på udkig efter en hurtig frokost, aftensmad med familien eller et lækkert måltid efter en lang dag, står vi klar til at servere god mad i hyggelige omgivelser.</p>
-        <p>Kig forbi på Vestergade 33C i Vejle, og find din favorit hos os.</p>
-      </section>
-
       <section className="info" aria-label="Praktisk information">
+        <div className="info-lead">
+          <p>Uanset om du er på udkig efter en hurtig frokost, aftensmad med familien eller et lækkert måltid efter en lang dag, står vi klar til at servere god mad i hyggelige omgivelser.</p>
+          <p>Kig forbi på Vestergade 33C i Vejle, og find din favorit hos os.</p>
+        </div>
         <div>
           <h2>Åbningstider</h2>
           <p>Mandag–torsdag: 11–21<br />Fredag–lørdag: 11–23<br />Søndag: 12–21</p>

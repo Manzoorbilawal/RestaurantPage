@@ -18,7 +18,7 @@ export default function Footer() {
         <NavLink to="/handelsbetingelser">Handelsbetingelser</NavLink>
       </div>
       <div>
-        <p>© 2026 mymenu.dk. Alle rettigheder forbeholdes.</p>
+        <p>© 2026 <a href="https://mymenu.dk">mymenu.dk</a>. Alle rettigheder forbeholdes.</p>
         <a className="kontrol" href="https://www.findsmiley.dk" target="_blank" rel="noopener">
           <img src="/images/kontrol.gif" alt="Se kontrol rapport" />
         </a>

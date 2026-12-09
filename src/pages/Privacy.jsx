@@ -1,27 +1,14 @@
-import Layout from "../components/Layout.jsx";
+import LegalArticle, { LegalContact, LegalSection } from "../components/LegalArticle.jsx";
 import { site } from "../site.js";
-
-function Contact() {
-  return (
-    <p>
-      {site.name}<br />
-      {site.address[0]}<br />
-      {site.address[1]}, Danmark<br /><br />
-      Telefon: <a href={site.phoneHref}>{site.phone}</a><br />
-      E-mail: <a href={`mailto:${site.email}`}>{site.email}</a>
-    </p>
-  );
-}
 
 export default function Privacy() {
   return (
-    <Layout title={`Privatlivspolitik | ${site.name}`} description={`Privatlivspolitik for ${site.name}, Vestergade 33C, 7100 Vejle.`}>
-      <article className="prose" id="indhold">
-        <h1>Privatlivspolitik</h1>
-        <p className="updated"><strong>Senest opdateret: 9. december 2026</strong></p>
-        <p>Hos Retro House tager vi beskyttelsen af dine personoplysninger alvorligt. I denne privatlivspolitik kan du læse, hvordan vi indsamler, anvender, opbevarer og beskytter dine oplysninger, når du besøger vores hjemmeside, kontakter os eller bestiller mad online.</p>
-
-        <h2>1. Dataansvarlig</h2>
+    <LegalArticle
+      title="Privatlivspolitik"
+      description={`Privatlivspolitik for ${site.name}, Vestergade 33C, 7100 Vejle.`}
+      lede="Hos Retro House tager vi beskyttelsen af dine personoplysninger alvorligt. I denne privatlivspolitik kan du læse, hvordan vi indsamler, anvender, opbevarer og beskytter dine oplysninger, når du besøger vores hjemmeside, kontakter os eller bestiller mad online."
+    >
+        <LegalSection title="1. Dataansvarlig">
         <p>
           {site.name}<br />
           {site.address[0]}<br />
@@ -34,7 +21,9 @@ export default function Privacy() {
         </p>
         <p>Retro House er dataansvarlig for behandlingen af dine personoplysninger i forbindelse med vores kundekontakt og bestillinger.</p>
 
-        <h2>2. Hvilke oplysninger indsamler vi?</h2>
+        </LegalSection>
+
+        <LegalSection title="2. Hvilke oplysninger indsamler vi?">
         <p>Vi indsamler kun de oplysninger, der er nødvendige for at håndtere din henvendelse eller bestilling.</p>
         <p>Afhængigt af hvordan du bruger vores hjemmeside og bestillingssystem, kan vi behandle følgende oplysninger:</p>
         <p><strong>Ved kontakt via hjemmesiden:</strong></p>
@@ -57,7 +46,9 @@ export default function Privacy() {
         </ul>
         <p>Vi modtager ikke nødvendigvis dine fulde betalingskortoplysninger, da disse håndteres gennem den relevante betalingsløsning.</p>
 
-        <h2>3. Hvad bruger vi oplysningerne til?</h2>
+        </LegalSection>
+
+        <LegalSection title="3. Hvad bruger vi oplysningerne til?">
         <p>Vi bruger dine oplysninger til følgende formål:</p>
         <ul>
           <li>At besvare dine henvendelser.</li>
@@ -69,7 +60,9 @@ export default function Privacy() {
         </ul>
         <p>Vi anvender ikke dine oplysninger til markedsføring, medmindre vi har et gyldigt behandlingsgrundlag til dette.</p>
 
-        <h2>4. Retsgrundlag for behandlingen</h2>
+        </LegalSection>
+
+        <LegalSection title="4. Retsgrundlag for behandlingen">
         <p>Vi behandler dine personoplysninger på følgende grundlag:</p>
         <ul>
           <li><strong>GDPR artikel 6, stk. 1, litra b:</strong> Når behandlingen er nødvendig for at gennemføre din bestilling eller håndtere en forespørgsel forud for en aftale.</li>
@@ -77,7 +70,9 @@ export default function Privacy() {
           <li><strong>GDPR artikel 6, stk. 1, litra f:</strong> Når behandlingen er nødvendig for vores legitime interesser, eksempelvis håndtering af kundehenvendelser, dokumentation og behandling af eventuelle reklamationer.</li>
         </ul>
 
-        <h2>5. Hvem behandler og modtager dine oplysninger?</h2>
+        </LegalSection>
+
+        <LegalSection title="5. Hvem behandler og modtager dine oplysninger?">
         <h3>MyMenu – online bestillingssystem</h3>
         <p>Når du bestiller mad via vores hjemmeside, bliver du sendt videre til vores online bestillingssystem på MyMenu.</p>
         <p>MyMenu leverer den tekniske platform, hvor du kan vælge mad, gennemføre din bestilling og indtaste dine kontakt- og leveringsoplysninger.</p>
@@ -92,7 +87,9 @@ export default function Privacy() {
         </ul>
         <p>Vi sælger ikke dine personoplysninger til tredjeparter.</p>
 
-        <h2>6. Hvor længe opbevarer vi dine oplysninger?</h2>
+        </LegalSection>
+
+        <LegalSection title="6. Hvor længe opbevarer vi dine oplysninger?">
         <p>Vi opbevarer kun dine personoplysninger, så længe det er nødvendigt til de formål, oplysningerne blev indsamlet til, eller så længe lovgivningen kræver det.</p>
         <ul>
           <li><strong>Kontaktformularer:</strong> Opbevares, indtil henvendelsen er afsluttet, og der ikke længere er et sagligt behov for oplysningerne.</li>
@@ -101,11 +98,15 @@ export default function Privacy() {
         </ul>
         <p>Når oplysningerne ikke længere er nødvendige og ikke er omfattet af en lovpligtig opbevaringsperiode, bliver de slettet eller anonymiseret.</p>
 
-        <h2>7. Overførsel af oplysninger til lande uden for EU/EØS</h2>
+        </LegalSection>
+
+        <LegalSection title="7. Overførsel af oplysninger til lande uden for EU/EØS">
         <p>Hvis vores leverandører eller deres underleverandører behandler personoplysninger uden for EU/EØS, sker dette kun på et gyldigt overførselsgrundlag efter GDPR.</p>
         <p>Du kan kontakte os, hvis du ønsker yderligere oplysninger om eventuelle overførsler.</p>
 
-        <h2>8. Dine rettigheder</h2>
+        </LegalSection>
+
+        <LegalSection title="8. Dine rettigheder">
         <p>Du har efter databeskyttelsesreglerne en række rettigheder:</p>
         <ul>
           <li><strong>Ret til indsigt:</strong> Du kan få indsigt i de personoplysninger, vi behandler om dig.</li>
@@ -118,7 +119,9 @@ export default function Privacy() {
         <p>Dine rettigheder kan være begrænset i tilfælde, hvor vi eksempelvis er forpligtet til at opbevare oplysninger efter lovgivningen.</p>
         <p>Hvis du ønsker at gøre brug af dine rettigheder, kan du kontakte os på <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
 
-        <h2>9. Klage til Datatilsynet</h2>
+        </LegalSection>
+
+        <LegalSection title="9. Klage til Datatilsynet">
         <p>Hvis du mener, at vi behandler dine personoplysninger i strid med gældende databeskyttelsesregler, har du ret til at indgive en klage til Datatilsynet.</p>
         <p>
           Datatilsynet<br />
@@ -127,14 +130,18 @@ export default function Privacy() {
         </p>
         <p>Hjemmeside: <a href="https://www.datatilsynet.dk" target="_blank" rel="noopener">www.datatilsynet.dk</a></p>
 
-        <h2>10. Ændringer i privatlivspolitikken</h2>
+        </LegalSection>
+
+        <LegalSection title="10. Ændringer i privatlivspolitikken">
         <p>Vi kan opdatere denne privatlivspolitik, hvis vores behandling af personoplysninger ændrer sig, eller hvis lovgivningen stiller nye krav.</p>
         <p>Den seneste version vil altid være tilgængelig på vores hjemmeside.</p>
 
-        <h2>11. Kontakt</h2>
+        </LegalSection>
+
+        <LegalSection title="11. Kontakt">
         <p>Har du spørgsmål til vores behandling af personoplysninger, er du velkommen til at kontakte os.</p>
-        <Contact />
-      </article>
-    </Layout>
+        <LegalContact />
+        </LegalSection>
+    </LegalArticle>
   );
 }
