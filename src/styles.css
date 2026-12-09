@@ -153,7 +153,7 @@ nav {
 }
 
 .hero h1 {
-  max-width: 16ch;
+  max-width: 14em;
   margin: 0 0 16px;
   font-family: Georgia, serif;
   font-size: clamp(2.4rem, 6vw, 3.5rem);
@@ -208,18 +208,24 @@ nav {
   line-height: 2;
 }
 
-.about {
-  padding: 28px 6% 8px;
+.intro {
+  max-width: 46rem;
+  padding: 40px 6% 8px;
 }
 
-.about-inner { max-width: 640px; }
+.intro p,
+.about p { margin: 0 0 14px; }
+
+.about {
+  padding: 28px 6% 16px;
+}
+
+.about-inner { max-width: 40rem; }
 
 .about h2 {
   margin: 0 0 12px;
   font-size: 32px;
 }
-
-.about p { margin: 0; }
 
 .gallery,
 .find {
@@ -309,8 +315,25 @@ footer p { margin: 0; }
   line-height: 1.15;
 }
 
+.prose h2,
+.prose h3 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.prose h2 { margin: 32px 0 10px; font-size: 1.55rem; }
+
+.prose h3 { margin: 22px 0 8px; font-size: 1.15rem; }
+
 .prose p,
 .prose li { margin: 0 0 14px; }
+
+.prose ul { margin: 0 0 14px; padding-left: 1.25rem; }
+
+.prose li { margin-bottom: 6px; }
+
+.prose .updated { margin: 0 0 20px; }
 
 .prose a { text-decoration: underline; text-underline-offset: 3px; }
 

@@ -1,19 +1,139 @@
 import Layout from "../components/Layout.jsx";
 import { site } from "../site.js";
 
+function Contact() {
+  return (
+    <p>
+      {site.name}<br />
+      {site.address[0]}<br />
+      {site.address[1]}, Danmark<br /><br />
+      Telefon: <a href={site.phoneHref}>{site.phone}</a><br />
+      E-mail: <a href={`mailto:${site.email}`}>{site.email}</a>
+    </p>
+  );
+}
+
 export default function Privacy() {
   return (
     <Layout title={`Privatlivspolitik | ${site.name}`} description={`Privatlivspolitik for ${site.name}, Vestergade 33C, 7100 Vejle.`}>
       <article className="prose" id="indhold">
         <h1>Privatlivspolitik</h1>
-        <p>{site.name}, Vestergade 33C, 7100 Vejle, er ansvarlig for de oplysninger, du selv skriver til os.</p>
+        <p className="updated"><strong>Senest opdateret: 9. december 2026</strong></p>
+        <p>Hos Retro House tager vi beskyttelsen af dine personoplysninger alvorligt. I denne privatlivspolitik kan du læse, hvordan vi indsamler, anvender, opbevarer og beskytter dine oplysninger, når du besøger vores hjemmeside, kontakter os eller bestiller mad online.</p>
+
+        <h2>1. Dataansvarlig</h2>
         <p>
-          I formularen beder vi om navn, telefon og e-mail, så vi kan {site.tableBooking ? "bekræfte et bord eller svare på et arrangement" : "svare på et arrangement"}. Ved levering beder vi også om adresse. Firma og CVR er frivilligt.
+          {site.name}<br />
+          {site.address[0]}<br />
+          {site.address[1]}, Danmark
         </p>
         <p>
-          Når du trykker send, bliver formularen sendt som e-mail til <a href={`mailto:${site.email}`}>{site.email}</a>. Emnet fortæller, om det er {site.tableBooking ? "en bordbestilling eller et arrangement" : "et arrangement"}, og mailen indeholder de felter, du har udfyldt. Vi bruger oplysningerne kun til at svare på henvendelsen.
+          Telefon: <a href={site.phoneHref}>{site.phone}</a><br />
+          E-mail: <a href={`mailto:${site.email}`}>{site.email}</a><br />
+          CVR-nr.: [INDSÆT CVR-NUMMER]
         </p>
-        <p>Vil du have noget rettet eller slettet, så skriv til <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+        <p>Retro House er dataansvarlig for behandlingen af dine personoplysninger i forbindelse med vores kundekontakt og bestillinger.</p>
+
+        <h2>2. Hvilke oplysninger indsamler vi?</h2>
+        <p>Vi indsamler kun de oplysninger, der er nødvendige for at håndtere din henvendelse eller bestilling.</p>
+        <p>Afhængigt af hvordan du bruger vores hjemmeside og bestillingssystem, kan vi behandle følgende oplysninger:</p>
+        <p><strong>Ved kontakt via hjemmesiden:</strong></p>
+        <ul>
+          <li>Navn</li>
+          <li>Telefonnummer</li>
+          <li>E-mailadresse</li>
+          <li>Firmanavn og CVR-nummer, hvis du vælger at oplyse det</li>
+          <li>Indholdet af din henvendelse</li>
+        </ul>
+        <p><strong>Ved onlinebestilling:</strong></p>
+        <ul>
+          <li>Navn</li>
+          <li>Telefonnummer</li>
+          <li>E-mailadresse</li>
+          <li>Leveringsadresse, hvis du vælger levering</li>
+          <li>Oplysninger om dine bestilte varer og eventuelle tilvalg</li>
+          <li>Ordrenummer og bestillingstidspunkt</li>
+          <li>Betalingsstatus og relevante betalingsoplysninger</li>
+        </ul>
+        <p>Vi modtager ikke nødvendigvis dine fulde betalingskortoplysninger, da disse håndteres gennem den relevante betalingsløsning.</p>
+
+        <h2>3. Hvad bruger vi oplysningerne til?</h2>
+        <p>Vi bruger dine oplysninger til følgende formål:</p>
+        <ul>
+          <li>At besvare dine henvendelser.</li>
+          <li>At modtage og behandle dine bestillinger.</li>
+          <li>At tilberede og levere din mad eller gøre den klar til afhentning.</li>
+          <li>At kontakte dig, hvis der opstår spørgsmål eller problemer med din bestilling.</li>
+          <li>At håndtere betalinger, reklamationer og eventuelle tilbagebetalinger.</li>
+          <li>At opfylde vores regnskabsmæssige og øvrige lovpligtige forpligtelser.</li>
+        </ul>
+        <p>Vi anvender ikke dine oplysninger til markedsføring, medmindre vi har et gyldigt behandlingsgrundlag til dette.</p>
+
+        <h2>4. Retsgrundlag for behandlingen</h2>
+        <p>Vi behandler dine personoplysninger på følgende grundlag:</p>
+        <ul>
+          <li><strong>GDPR artikel 6, stk. 1, litra b:</strong> Når behandlingen er nødvendig for at gennemføre din bestilling eller håndtere en forespørgsel forud for en aftale.</li>
+          <li><strong>GDPR artikel 6, stk. 1, litra c:</strong> Når vi er forpligtet til at behandle eller opbevare oplysninger efter gældende lovgivning, eksempelvis bogføringsreglerne.</li>
+          <li><strong>GDPR artikel 6, stk. 1, litra f:</strong> Når behandlingen er nødvendig for vores legitime interesser, eksempelvis håndtering af kundehenvendelser, dokumentation og behandling af eventuelle reklamationer.</li>
+        </ul>
+
+        <h2>5. Hvem behandler og modtager dine oplysninger?</h2>
+        <h3>MyMenu – online bestillingssystem</h3>
+        <p>Når du bestiller mad via vores hjemmeside, bliver du sendt videre til vores online bestillingssystem på MyMenu.</p>
+        <p>MyMenu leverer den tekniske platform, hvor du kan vælge mad, gennemføre din bestilling og indtaste dine kontakt- og leveringsoplysninger.</p>
+        <p>MyMenu behandler de relevante personoplysninger på vegne af Retro House som databehandler og efter vores instruks. Behandlingen er reguleret af en databehandleraftale.</p>
+        <p>Retro House anvender oplysningerne til at modtage, administrere og gennemføre din bestilling.</p>
+        <h3>Andre leverandører</h3>
+        <p>Vi kan benytte andre leverandører, når det er nødvendigt for at drive vores virksomhed og gennemføre bestillinger. Det kan eksempelvis være:</p>
+        <ul>
+          <li>Leverandører af hjemmeside og webhosting.</li>
+          <li>Betalingsudbydere, der håndterer onlinebetalinger.</li>
+          <li>Leverandører af e-mail og kommunikationssystemer.</li>
+        </ul>
+        <p>Vi sælger ikke dine personoplysninger til tredjeparter.</p>
+
+        <h2>6. Hvor længe opbevarer vi dine oplysninger?</h2>
+        <p>Vi opbevarer kun dine personoplysninger, så længe det er nødvendigt til de formål, oplysningerne blev indsamlet til, eller så længe lovgivningen kræver det.</p>
+        <ul>
+          <li><strong>Kontaktformularer:</strong> Opbevares, indtil henvendelsen er afsluttet, og der ikke længere er et sagligt behov for oplysningerne.</li>
+          <li><strong>Bestillingsoplysninger:</strong> Opbevares, så længe det er nødvendigt for at håndtere bestillingen, eventuelle reklamationer og andre relevante krav.</li>
+          <li><strong>Regnskabsmateriale:</strong> Oplysninger, der indgår i regnskabsmateriale, opbevares i den lovpligtige periode på 5 år fra udgangen af det regnskabsår, materialet vedrører.</li>
+        </ul>
+        <p>Når oplysningerne ikke længere er nødvendige og ikke er omfattet af en lovpligtig opbevaringsperiode, bliver de slettet eller anonymiseret.</p>
+
+        <h2>7. Overførsel af oplysninger til lande uden for EU/EØS</h2>
+        <p>Hvis vores leverandører eller deres underleverandører behandler personoplysninger uden for EU/EØS, sker dette kun på et gyldigt overførselsgrundlag efter GDPR.</p>
+        <p>Du kan kontakte os, hvis du ønsker yderligere oplysninger om eventuelle overførsler.</p>
+
+        <h2>8. Dine rettigheder</h2>
+        <p>Du har efter databeskyttelsesreglerne en række rettigheder:</p>
+        <ul>
+          <li><strong>Ret til indsigt:</strong> Du kan få indsigt i de personoplysninger, vi behandler om dig.</li>
+          <li><strong>Ret til berigtigelse:</strong> Du kan få rettet urigtige eller ufuldstændige oplysninger.</li>
+          <li><strong>Ret til sletning:</strong> Du kan i bestemte situationer få slettet dine oplysninger.</li>
+          <li><strong>Ret til begrænsning:</strong> Du kan i bestemte situationer få begrænset behandlingen.</li>
+          <li><strong>Ret til indsigelse:</strong> Du kan gøre indsigelse mod behandling, der sker på grundlag af vores legitime interesser.</li>
+          <li><strong>Ret til dataportabilitet:</strong> Du kan i bestemte situationer få udleveret dine oplysninger i et struktureret og almindeligt anvendt format.</li>
+        </ul>
+        <p>Dine rettigheder kan være begrænset i tilfælde, hvor vi eksempelvis er forpligtet til at opbevare oplysninger efter lovgivningen.</p>
+        <p>Hvis du ønsker at gøre brug af dine rettigheder, kan du kontakte os på <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+
+        <h2>9. Klage til Datatilsynet</h2>
+        <p>Hvis du mener, at vi behandler dine personoplysninger i strid med gældende databeskyttelsesregler, har du ret til at indgive en klage til Datatilsynet.</p>
+        <p>
+          Datatilsynet<br />
+          Carl Jacobsens Vej 35<br />
+          2500 Valby
+        </p>
+        <p>Hjemmeside: <a href="https://www.datatilsynet.dk" target="_blank" rel="noopener">www.datatilsynet.dk</a></p>
+
+        <h2>10. Ændringer i privatlivspolitikken</h2>
+        <p>Vi kan opdatere denne privatlivspolitik, hvis vores behandling af personoplysninger ændrer sig, eller hvis lovgivningen stiller nye krav.</p>
+        <p>Den seneste version vil altid være tilgængelig på vores hjemmeside.</p>
+
+        <h2>11. Kontakt</h2>
+        <p>Har du spørgsmål til vores behandling af personoplysninger, er du velkommen til at kontakte os.</p>
+        <Contact />
       </article>
     </Layout>
   );

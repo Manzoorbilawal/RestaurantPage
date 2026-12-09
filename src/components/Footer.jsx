@@ -8,13 +8,13 @@ export default function Footer() {
         <p>
           <b>{site.name}</b><br />
           {site.address[0]}<br />
-          {site.address[1]}<br />
-          CVR {site.cvr}
+          {site.address[1]}
+          {site.cvr ? <><br />CVR {site.cvr}</> : null}
         </p>
       </div>
       <div>
         <NavLink to="/privatliv">Privatlivspolitik</NavLink><br />
-        <NavLink to="/cookies">Cookies</NavLink><br />
+        <NavLink to="/cookies">Cookiepolitik</NavLink><br />
         <NavLink to="/handelsbetingelser">Handelsbetingelser</NavLink>
       </div>
       <div>

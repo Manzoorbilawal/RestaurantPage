@@ -29,19 +29,24 @@ export default function Home() {
   return (
     <Layout
       title={`${site.name} | Vestergade, Vejle`}
-      description={`${site.name} på Vestergade 33C i Vejle. Shawarma, pizza, grillmad og arrangementer.`}
+      description="Hos Retro House får du shawarma, pizza og grillmad på Vestergade 33C i Vejle."
     >
       <header className="hero" id="indhold">
         <div className="hero-media">
           <img src="/images/background.jpeg" alt="" />
         </div>
-        <h1>God mad, varme aftener</h1>
-        <p>Nyskåret kød, frisk salat og varme lamper. Shawarma, pizza og grillmad på Vestergade, når Vejle skal have noget ordentligt i hånden.</p>
+        <h1>God mad.<br />Friske råvarer.<br />Ægte smag.</h1>
+        <p>Hos Retro House får du lækker shawarma, sprøde pizzaer og velsmagende grillmad – tilberedt med fokus på gode råvarer og masser af smag.</p>
         <div className="actions">
           <a className="btn btn-fill" href={site.orderUrl}>Bestil mad</a>
           {site.tableBooking && <Link className="btn" to="/arrangement">Bestil bord</Link>}
         </div>
       </header>
+
+      <section className="intro">
+        <p>Uanset om du er på udkig efter en hurtig frokost, aftensmad med familien eller et lækkert måltid efter en lang dag, står vi klar til at servere god mad i hyggelige omgivelser.</p>
+        <p>Kig forbi på Vestergade 33C i Vejle, og find din favorit hos os.</p>
+      </section>
 
       <section className="info" aria-label="Praktisk information">
         <div>
@@ -66,7 +71,11 @@ export default function Home() {
       <section className="about" id="om-os">
         <div className="about-inner">
           <h2>Om os</h2>
-          <p>{site.name} ligger på Vestergade 33C, hvor spyddene kører bag ruden og ovnen er varm, mens du venter. Vi er stedet til shawarma, pizza og grillmad — en sen bid efter byen, en hurtig frokost eller en bakke til hele bordet.</p>
+          <p>Velkommen til Retro House – din lokale restaurant på Vestergade i Vejle.</p>
+          <p>Vi serverer et udvalg af populære favoritter inden for shawarma, pizza og grillmad. Vores mål er enkelt: at give dig et godt måltid, hvor smag, kvalitet og god service går hånd i hånd.</p>
+          <p>Fra frisklavet shawarma og varme pizzaer til saftige grillretter – hos os er der noget for enhver smag.</p>
+          <p>Uanset om du spiser hos os, tager maden med hjem eller bestiller til en særlig anledning, glæder vi os til at byde dig velkommen.</p>
+          <p><strong>Retro House – god mad, når sulten melder sig.</strong></p>
         </div>
       </section>
 
