@@ -26,6 +26,20 @@ function hasMissing(state) {
   return state.fields || state.privacy;
 }
 
+function phoneForEmail(raw) {
+  let digits = String(raw ?? "").replace(/\D/g, "");
+  if (digits.startsWith("00")) digits = digits.slice(2);
+  if (digits.startsWith("45") && digits.length >= 10) digits = digits.slice(-8);
+  if (digits.length !== 8) {
+    return { display: String(raw ?? "").trim(), tel: "" };
+  }
+  const grouped = `${digits.slice(0, 2)} ${digits.slice(2, 4)} ${digits.slice(4, 6)} ${digits.slice(6, 8)}`;
+  return {
+    display: `+45 ${grouped}`,
+    tel: `tel:+45${digits}`,
+  };
+}
+
 const FIELD_LABELS = {
   Bordbestilling: [
     ["navn", "Navn"],
@@ -61,10 +75,14 @@ export default function InquiryForm({ kind, tag, thanksTitle, thanksText, submit
   const scrollAlert = useRef(false);
 
   useEffect(() => {
+    if (phase === "thanks") {
+      document.querySelector(".thanks")?.scrollIntoView({ block: "center" });
+      return;
+    }
     if (!scrollAlert.current) return;
     scrollAlert.current = false;
     document.querySelector("form.is-checked .form-error")?.scrollIntoView({ block: "nearest" });
-  }, [missing]);
+  }, [missing, phase]);
 
   function onFormChange(event) {
     if (!hasMissing(missing)) return;
@@ -93,38 +111,58 @@ export default function InquiryForm({ kind, tag, thanksTitle, thanksText, submit
     };
     if (tag) payload.Tag = tag;
     FIELD_LABELS[kind].forEach(([key, label]) => {
-      if (data[key]) payload[label] = data[key];
+      if (!data[key]) return;
+      if (key === "telefon") {
+        const phone = phoneForEmail(data[key]);
+        payload[label] = phone.display;
+        if (phone.tel) payload["Ring op"] = phone.tel;
+        return;
+      }
+      payload[label] = data[key];
     });
+
+    let showedThanks = false;
+    const request = fetch(`https://formsubmit.co/ajax/${encodeURIComponent(site.email)}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(payload),
+      keepalive: true,
+    });
+    const timer = window.setTimeout(() => {
+      showedThanks = true;
+      setPhase("thanks");
+      setSending(false);
+    }, 2000);
+
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(site.email)}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(payload),
-      });
+      const response = await request;
+      window.clearTimeout(timer);
+      if (showedThanks) return;
       if (!response.ok) throw new Error("Kunne ikke sende");
       setPhase("thanks");
     } catch {
+      window.clearTimeout(timer);
+      if (showedThanks) return;
       setError(true);
     } finally {
-      setSending(false);
+      if (!showedThanks) setSending(false);
     }
   }
 
   if (phase === "thanks") {
     return (
-      <div className="thanks">
+      <div className="thanks" role="status">
+        <div className="thanks-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false">
+            <path d="M20 6.5 9.5 17 4 11.5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </div>
         <h2>{thanksTitle}</h2>
         <p>{thanksText}</p>
-        <button
-          className="btn"
-          type="button"
-          onClick={() => {
-            onReset?.();
-            setPhase("form");
-          }}
-        >
-          Send en ny
-        </button>
+        <div className="thanks-actions">
+          <Link className="btn" to="/">Til forsiden</Link>
+          <a className="btn btn-fill" href={site.orderUrl}>Bestil mad</a>
+        </div>
       </div>
     );
   }
@@ -140,7 +178,7 @@ export default function InquiryForm({ kind, tag, thanksTitle, thanksText, submit
       {error && (
         <p className="form-error" role="alert">Beskeden blev ikke sendt. Prøv igen, eller ring på <a href={site.phoneHref}>{site.phone}</a>.</p>
       )}
-      <button className="submit" type="submit" disabled={sending}>{submitLabel}</button>
+      <button className="submit" type="submit" disabled={sending}>{sending ? "Sender…" : submitLabel}</button>
     </form>
   );
 }

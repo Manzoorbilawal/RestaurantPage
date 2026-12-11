@@ -691,7 +691,7 @@ legend { font-size: 14px; font-weight: 700; }
 
 .submit:hover { opacity: 0.8; }
 
-.submit:disabled { opacity: 0.55; cursor: wait; }
+.submit:disabled { opacity: 0.7; cursor: progress; }
 
 .form-error {
   margin: 4px 0 14px;
@@ -709,7 +709,49 @@ legend { font-size: 14px; font-weight: 700; }
   text-decoration: underline;
 }
 
-.thanks { padding: 12px 0 4px; }
+.thanks {
+  padding: 32px 24px 28px;
+  border: 2px solid #1f8a45;
+  border-radius: 16px;
+  background: #e8f7ec;
+  text-align: center;
+}
+
+.panel .thanks h2 {
+  margin: 0 0 8px;
+  color: #145c32;
+  font-size: 32px;
+}
+
+.thanks p {
+  margin: 0 0 22px;
+  color: #1d1512;
+}
+
+.thanks-icon {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: #1f8a45;
+  color: #fff;
+}
+
+.thanks-icon svg {
+  width: 40px;
+  height: 40px;
+}
+
+.thanks-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.panel .thanks a.btn-fill { color: var(--ink); }
 
 .reviews {
   padding: 56px 6% 64px;
