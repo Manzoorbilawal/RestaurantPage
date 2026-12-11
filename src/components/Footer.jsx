@@ -6,10 +6,10 @@ export default function Footer() {
     <footer>
       <div>
         <p>
-          <b>{site.name}</b><br />
+          <b>{site.name} ApS</b><br />
+          CVR {site.cvr}<br />
           {site.address[0]}<br />
           {site.address[1]}
-          {site.cvr ? <><br />CVR {site.cvr}</> : null}
         </p>
       </div>
       <div>

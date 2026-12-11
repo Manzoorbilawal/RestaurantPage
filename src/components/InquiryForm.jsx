@@ -91,7 +91,7 @@ export default function InquiryForm({ kind, thanksTitle, thanksText, submitLabel
         <span>Jeg accepterer <Link to="/privatliv">privatlivspolitikken</Link></span>
       </label>
       {error && (
-        <p className="form-error">Beskeden blev ikke sendt. Prøv igen, eller ring på {site.phone}.</p>
+        <p className="form-error">Beskeden blev ikke sendt. Prøv igen, eller ring på <a href={site.phoneHref}>{site.phone}</a>.</p>
       )}
       <button className="submit" type="submit" disabled={sending}>{submitLabel}</button>
     </form>

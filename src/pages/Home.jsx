@@ -1,5 +1,8 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Layout from "../components/Layout.jsx";
+import PhoneLink from "../components/PhoneLink.jsx";
+import { formatHoursLine, getOpenStatus, openingHours } from "../hours.js";
 import { site } from "../site.js";
 
 const reviews = [
@@ -26,6 +29,18 @@ const bars = [
 ];
 
 export default function Home() {
+  const [openStatus, setOpenStatus] = useState(() => getOpenStatus());
+
+  useEffect(() => {
+    const update = () => setOpenStatus(getOpenStatus());
+    const timer = window.setInterval(update, 60_000);
+    window.addEventListener("visibilitychange", update);
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener("visibilitychange", update);
+    };
+  }, []);
+
   return (
     <Layout
       title={`${site.name} | Vestergade, Vejle`}
@@ -50,14 +65,22 @@ export default function Home() {
         </div>
         <div>
           <h2>Åbningstider</h2>
-          <p>Mandag–torsdag: 11–21<br />Fredag–lørdag: 11–23<br />Søndag: 12–21</p>
+          <p>
+            {openingHours.map((row) => (
+              <span key={row.label}>{formatHoursLine(row)}<br /></span>
+            ))}
+          </p>
+          <p className={openStatus.open ? "open-status is-open" : "open-status"}>
+            <strong>{openStatus.label}</strong>
+            {openStatus.detail && <span>{openStatus.detail}</span>}
+          </p>
         </div>
         <div>
           <h2>Besøg os</h2>
           <p>
             {site.address[0]}<br />
             {site.address[1]}<br />
-            Tlf. <a href={site.phoneHref}>{site.phone}</a><br />
+            <PhoneLink /><br />
             <a href={`mailto:${site.email}`}>{site.email}</a>
           </p>
         </div>
@@ -68,32 +91,37 @@ export default function Home() {
       </section>
 
       <section className="about" id="om-os">
-        <div className="about-inner">
+        <div className="about-copy">
           <h2>Om os</h2>
-          <p>Velkommen til Retro House – din lokale restaurant på Vestergade i Vejle.</p>
-          <p>Vi serverer et udvalg af populære favoritter inden for shawarma, pizza og grillmad. Vores mål er enkelt: at give dig et godt måltid, hvor smag, kvalitet og god service går hånd i hånd.</p>
-          <p>Fra frisklavet shawarma og varme pizzaer til saftige grillretter – hos os er der noget for enhver smag.</p>
-          <p>Uanset om du spiser hos os, tager maden med hjem eller bestiller til en særlig anledning, glæder vi os til at byde dig velkommen.</p>
+          <p>Velkommen til Retro House på Vestergade i Vejle. Vi laver shawarma, pizza og grillmad med gode råvarer og fokus på smag.</p>
+          <p>Spis hos os, tag maden med hjem, eller bestil til en særlig anledning.</p>
           <p><strong>Retro House – god mad, når sulten melder sig.</strong></p>
         </div>
+        <img
+          className="about-photo"
+          src="/images/butik.jpg"
+          width="1024"
+          height="768"
+          alt="Retro House set udefra på Vestergade, med skiltet over vinduet og fortovsskiltet"
+        />
       </section>
 
       <section className="gallery" id="galleri" aria-label="Galleri">
         <figure>
-          <img src="/images/signatur.png" width="1024" height="640" alt="To shawarmaer skåret over, fyldt med kød, salat, tomat og rødkål" />
-          <figcaption>Klassikeren, skåret over</figcaption>
+          <img src="/images/pizza.jpg" width="1024" height="682" alt="En pizza skåret i både med peberfrugt, oliven, løg og ost" />
+          <figcaption>Lækkre sprøde pizzaer</figcaption>
         </figure>
         <figure>
           <img src="/images/lokalet.webp" width="1024" height="768" alt="Siddepladser ved vinduet ud mod Vestergade med høje stole og træborde" />
-          <figcaption>Ved vinduet på Vestergade</figcaption>
+          <figcaption>Hyggelige pladser ved vinduet</figcaption>
         </figure>
         <figure>
-          <img src="/images/koekken.webp" width="768" height="768" alt="Tre shawarmaspyd med lag af kød i køkkenet" />
-          <figcaption>Spyddene bag disken</figcaption>
+          <img src="/images/cola.jpg" width="1000" height="600" alt="Cola hældes over is i et glas" />
+          <figcaption>Forfriskende drinks</figcaption>
         </figure>
       </section>
 
-      <section className="reviews" id="anmeldelser" aria-label="Google-anmeldelser">
+      {site.reviews && <section className="reviews" id="anmeldelser" aria-label="Google-anmeldelser">
         <h2>Det siger gæsterne</h2>
         <div className="rating">
           <div>
@@ -123,7 +151,7 @@ export default function Home() {
         <p className="reviews-more">
           <a className="btn" href={site.mapsUrl} target="_blank" rel="noopener">Se alle på Google</a>
         </p>
-      </section>
+      </section>}
 
       <section className="find" id="find-os">
         <div className="map">
@@ -132,6 +160,7 @@ export default function Home() {
         <div className="find-copy">
           <h2>Find os</h2>
           <p>{site.address[0]}<br />{site.address[1]}</p>
+          <PhoneLink />
           <a className="btn" href={site.directionsUrl} target="_blank" rel="noopener">Få rutevejledning</a>
           <h2>Arrangement</h2>
           <p>Er I 20 eller flere til fest, firmaaften eller en anden anledning? Udfyld formularen, så kontakter vi jer snart for at høre mere om tidspunkt, antal og hvad I gerne vil bestille.</p>
