@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Layout from "../components/Layout.jsx";
+import MailLink from "../components/MailLink.jsx";
 import PhoneLink from "../components/PhoneLink.jsx";
 import { formatHoursLine, getOpenStatus, openingHours } from "../hours.js";
 import { site } from "../site.js";
@@ -59,10 +60,6 @@ export default function Home() {
       </header>
 
       <section className="info" aria-label="Praktisk information">
-        <div className="info-lead">
-          <p>Uanset om du er på udkig efter en hurtig frokost, aftensmad med familien eller et lækkert måltid efter en lang dag, står vi klar til at servere god mad i hyggelige omgivelser.</p>
-          <p>Kig forbi på Vestergade 33C i Vejle, og find din favorit hos os.</p>
-        </div>
         <div>
           <h2>Åbningstider</h2>
           <p>
@@ -70,10 +67,7 @@ export default function Home() {
               <span key={row.label}>{formatHoursLine(row)}<br /></span>
             ))}
           </p>
-          <p className={openStatus.open ? "open-status is-open" : "open-status"}>
-            <strong>{openStatus.label}</strong>
-            {openStatus.detail && <span>{openStatus.detail}</span>}
-          </p>
+          <p className={openStatus.open ? "open-status is-open" : "open-status"}>{openStatus.text}</p>
         </div>
         <div>
           <h2>Besøg os</h2>
@@ -81,7 +75,7 @@ export default function Home() {
             {site.address[0]}<br />
             {site.address[1]}<br />
             <PhoneLink /><br />
-            <a href={`mailto:${site.email}`}>{site.email}</a>
+            <MailLink />
           </p>
         </div>
         <div>
@@ -109,14 +103,14 @@ export default function Home() {
       <section className="gallery" id="galleri" aria-label="Galleri">
         <figure>
           <img src="/images/pizza.jpg" width="1024" height="682" alt="En pizza skåret i både med peberfrugt, oliven, løg og ost" />
-          <figcaption>Lækkre sprøde pizzaer</figcaption>
+          <figcaption>Lækre sprøde pizzaer</figcaption>
         </figure>
         <figure>
           <img src="/images/lokalet.webp" width="1024" height="768" alt="Siddepladser ved vinduet ud mod Vestergade med høje stole og træborde" />
           <figcaption>Hyggelige pladser ved vinduet</figcaption>
         </figure>
         <figure>
-          <img src="/images/cola.jpg" width="1000" height="600" alt="Cola hældes over is i et glas" />
+          <img className="drinks" src="/images/cola.jpg" width="1000" height="600" alt="Tre dåser med cola, sprite og fanta på et træbord" />
           <figcaption>Forfriskende drinks</figcaption>
         </figure>
       </section>
@@ -161,9 +155,10 @@ export default function Home() {
           <h2>Find os</h2>
           <p>{site.address[0]}<br />{site.address[1]}</p>
           <PhoneLink />
+          <MailLink />
           <a className="btn" href={site.directionsUrl} target="_blank" rel="noopener">Få rutevejledning</a>
           <h2>Arrangement</h2>
-          <p>Er I 20 eller flere til fest, firmaaften eller en anden anledning? Udfyld formularen, så kontakter vi jer snart for at høre mere om tidspunkt, antal og hvad I gerne vil bestille.</p>
+          <p>Fest, firmaaften eller en anden anledning? Udfyld formularen, så kontakter vi jer snart for at høre mere om tidspunkt, antal og hvad I gerne vil bestille.</p>
           <Link className="btn btn-fill" to="/arrangement#arrangement">Send en forespørgsel</Link>
         </div>
       </section>

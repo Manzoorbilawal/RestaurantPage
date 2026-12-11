@@ -72,7 +72,7 @@ export default function Terms() {
         </LegalSection>
 
         <LegalSection title="7. Større bestillinger og arrangementer">
-        <p>Bestillinger til arrangementer og selskaber på 20 personer eller flere aftales direkte med restauranten.</p>
+        <p>Bestillinger til arrangementer og selskaber aftales direkte med restauranten.</p>
         <p>Ved større bestillinger aftales blandt andet:</p>
         <ul>
           <li>Antal personer og ønskede retter.</li>

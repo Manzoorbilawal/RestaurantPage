@@ -30,15 +30,15 @@ export default function Booking() {
       description={
         showTable
           ? `Bestil bord eller send en forespørgsel om arrangement hos ${site.name}, Vestergade 33C, 7100 Vejle.`
-          : `Arrangement for 20 eller flere hos ${site.name}, Vestergade 33C, 7100 Vejle.`
+          : `Arrangement hos ${site.name}, Vestergade 33C, 7100 Vejle.`
       }
     >
       <main className="booking-wrap" id="indhold">
         <h1>{showTable ? "Bord og arrangementer" : "Arrangement"}</h1>
         {showTable ? (
-          <p className="booking-lead">Et bord til aftenen, eller et arrangement for 20 eller flere. Udfyld formularen, så lander den direkte hos os.</p>
+          <p className="booking-lead">Et bord til aftenen, eller et arrangement. Udfyld formularen, så lander den direkte hos os.</p>
         ) : (
-          <p className="booking-lead">Er I 20 eller flere til fest, firmaaften eller en anden anledning, så udfyld formularen her. Vi kontakter jer snart for at høre mere om tidspunkt, antal og hvad I gerne vil bestille.</p>
+          <p className="booking-lead">Fest, firmaaften eller en anden anledning? Udfyld formularen her. Vi kontakter jer snart for at høre mere om tidspunkt, antal og hvad I gerne vil bestille.</p>
         )}
         <div className="panel">
           {showTable && (
@@ -57,7 +57,7 @@ export default function Booking() {
                 thanksText="Den er sendt til os. Vi vender tilbage på telefon eller mail."
               >
                 <h2>Bestil bord</h2>
-                <p>Op til 8 personer. Er I 20 eller flere, så vælg Arrangement.</p>
+                <p>Op til 8 personer. Til et arrangement vælger I Arrangement.</p>
                 <label className="field">Navn
                   <input type="text" name="navn" autoComplete="name" required placeholder="Maria Jensen" />
                 </label>
@@ -95,6 +95,7 @@ export default function Booking() {
           <div className={eventOpen ? "p2 is-on" : "p2"} id="arrangement">
             <InquiryForm
               kind="Arrangement"
+              tag="booking"
               submitLabel="Send forespørgsel"
               thanksTitle="Tak for forespørgslen"
               thanksText="Den er sendt til os. Vi kontakter jer snart for at høre mere om arrangementet."
@@ -103,7 +104,7 @@ export default function Booking() {
               {showTable && (
                 <>
                   <h2>Arrangement</h2>
-                  <p>Til fester og andre anledninger med 20 eller flere. Vi kontakter jer snart for at aftale tidspunkt, antal og hvad I gerne vil have.</p>
+                  <p>Til fester og andre anledninger. Vi kontakter jer snart for at aftale tidspunkt, antal og hvad I gerne vil have.</p>
                 </>
               )}
               <label className="field">Navn
@@ -122,7 +123,7 @@ export default function Booking() {
                 <input type="text" name="type" required placeholder="Firmafest" />
               </label>
               <label className="field">Antal personer
-                <input type="number" name="personer" min="20" required placeholder="20" />
+                <input type="number" name="personer" min="1" required />
               </label>
               <label className="field">Dato
                 <input type="date" name="dato" min={today} required />
@@ -148,7 +149,7 @@ export default function Booking() {
                 </label>
               </div>
               <label className="field">Hvad vil I bestille fra menuen?
-                <textarea name="menu" rows="4" maxLength="1000" placeholder="20 shawarmaer, pizzaer og grillmad"></textarea>
+                <textarea name="menu" rows="4" maxLength="1000" placeholder="Shawarma, pizza og grillmad"></textarea>
               </label>
             </InquiryForm>
           </div>

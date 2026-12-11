@@ -3,7 +3,7 @@ export const site = {
   tableBooking: false,
   reviews: false,
   name: "Retro House",
-  email: "info@retro-burger.com",
+  email: "info@retrohouse.dk",
   phone: "50 15 61 61",
   phoneHref: "tel:+4550156161",
   address: ["Vestergade 33C", "7100 Vejle"],
