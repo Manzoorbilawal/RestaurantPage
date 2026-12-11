@@ -67,22 +67,17 @@ const FIELD_LABELS = {
   ],
 };
 
-export default function InquiryForm({ kind, tag, thanksTitle, thanksText, submitLabel, onReset, children }) {
-  const [phase, setPhase] = useState("form");
+export default function InquiryForm({ kind, tag, submitLabel, onSuccess, children }) {
   const [error, setError] = useState(false);
   const [missing, setMissing] = useState(noneMissing);
   const [sending, setSending] = useState(false);
   const scrollAlert = useRef(false);
 
   useEffect(() => {
-    if (phase === "thanks") {
-      document.querySelector(".thanks")?.scrollIntoView({ block: "center" });
-      return;
-    }
     if (!scrollAlert.current) return;
     scrollAlert.current = false;
     document.querySelector("form.is-checked .form-error")?.scrollIntoView({ block: "nearest" });
-  }, [missing, phase]);
+  }, [missing]);
 
   function onFormChange(event) {
     if (!hasMissing(missing)) return;
@@ -121,50 +116,33 @@ export default function InquiryForm({ kind, tag, thanksTitle, thanksText, submit
       payload[label] = data[key];
     });
 
-    let showedThanks = false;
+    let confirmed = false;
+    const finish = () => {
+      if (confirmed) return;
+      confirmed = true;
+      setSending(false);
+      onSuccess?.();
+    };
     const request = fetch(`https://formsubmit.co/ajax/${encodeURIComponent(site.email)}`, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify(payload),
       keepalive: true,
     });
-    const timer = window.setTimeout(() => {
-      showedThanks = true;
-      setPhase("thanks");
-      setSending(false);
-    }, 2000);
+    const timer = window.setTimeout(finish, 2000);
 
     try {
       const response = await request;
       window.clearTimeout(timer);
-      if (showedThanks) return;
+      if (confirmed) return;
       if (!response.ok) throw new Error("Kunne ikke sende");
-      setPhase("thanks");
+      finish();
     } catch {
       window.clearTimeout(timer);
-      if (showedThanks) return;
+      if (confirmed) return;
       setError(true);
-    } finally {
-      if (!showedThanks) setSending(false);
+      setSending(false);
     }
-  }
-
-  if (phase === "thanks") {
-    return (
-      <div className="thanks" role="status">
-        <div className="thanks-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" focusable="false">
-            <path d="M20 6.5 9.5 17 4 11.5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </div>
-        <h2>{thanksTitle}</h2>
-        <p>{thanksText}</p>
-        <div className="thanks-actions">
-          <Link className="btn" to="/">Til forsiden</Link>
-          <a className="btn btn-fill" href={site.orderUrl}>Bestil mad</a>
-        </div>
-      </div>
-    );
   }
 
   return (

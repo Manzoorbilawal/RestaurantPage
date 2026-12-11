@@ -43,7 +43,7 @@ export function getOpenStatus(date = new Date()) {
   const today = openingHours.find((row) => row.days.includes(day));
 
   if (today && !today.closed && minutes >= toMinutes(today.open) && minutes < toMinutes(today.close)) {
-    return { open: true, text: `Åben nu til ${formatClock(today.close)}` };
+    return { open: true, text: `Åben nu til kl. ${formatClock(today.close)}` };
   }
 
   for (let offset = 0; offset < 7; offset += 1) {

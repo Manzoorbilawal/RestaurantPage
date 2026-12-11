@@ -80,7 +80,7 @@ export default function Home() {
         </div>
         <div>
           <h2>Godt at vide</h2>
-          <p>Takeaway og levering<br />Korttidsparkering i Vestergade<br />Indgang i gadeplan<br />Spørg os om allergener</p>
+          <p>Takeaway og levering<br />Korttidsparkering i Vestergade<br />Indgang i gadeplan<br /><span className="allergen">Allergener: Spørg os ved bestilling</span></p>
         </div>
       </section>
 

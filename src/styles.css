@@ -283,6 +283,11 @@ nav {
   line-height: 2;
 }
 
+.info .allergen {
+  color: var(--gold);
+  font-weight: 700;
+}
+
 .about p { margin: 0 0 14px; }
 
 .about {
@@ -710,38 +715,50 @@ legend { font-size: 14px; font-weight: 700; }
 }
 
 .thanks {
-  padding: 32px 24px 28px;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 22px 24px;
   border: 2px solid #1f8a45;
-  border-radius: 16px;
-  background: #e8f7ec;
-  text-align: center;
+  border-radius: 14px;
+  background: var(--white);
+  color: var(--ink);
+  text-align: left;
 }
 
-.panel .thanks h2 {
-  margin: 0 0 8px;
-  color: #145c32;
-  font-size: 32px;
+.thanks-copy {
+  min-width: 0;
 }
 
-.thanks p {
-  margin: 0 0 22px;
-  color: #1d1512;
+.thanks-copy h2 {
+  margin: 0 0 6px;
+  color: var(--ink);
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+.thanks-copy p {
+  margin: 0;
+  color: var(--ink);
+  line-height: 1.5;
 }
 
 .thanks-icon {
   display: grid;
   place-items: center;
-  width: 76px;
-  height: 76px;
-  margin: 0 auto 16px;
+  flex: 0 0 auto;
+  width: 48px;
+  height: 48px;
+  border: 2px solid #1f8a45;
   border-radius: 50%;
-  background: #1f8a45;
-  color: #fff;
+  color: #1f8a45;
 }
 
 .thanks-icon svg {
-  width: 40px;
-  height: 40px;
+  width: 26px;
+  height: 26px;
 }
 
 .thanks-actions {
@@ -749,9 +766,13 @@ legend { font-size: 14px; font-weight: 700; }
   flex-wrap: wrap;
   gap: 12px;
   justify-content: center;
+  max-width: 36rem;
+  margin: 20px auto 0;
 }
 
-.panel .thanks a.btn-fill { color: var(--ink); }
+.thanks-actions .btn {
+  text-decoration: none;
+}
 
 .reviews {
   padding: 56px 6% 64px;
