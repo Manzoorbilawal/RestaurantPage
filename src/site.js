@@ -3,6 +3,7 @@ export const site = {
   tableBooking: false,
   reviews: false,
   name: "Retro House",
+  url: "https://retrohouse.dk",
   footerName: "Retro house",
   email: "info@retrohouse.dk",
   phone: "50 15 61 61",

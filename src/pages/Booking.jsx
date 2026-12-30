@@ -33,11 +33,11 @@ export default function Booking() {
   return (
     <Layout
       sub
-      title={showTable ? `Bestil bord | ${site.name}` : `Arrangement | ${site.name}`}
+      title={showTable ? `Bestil bord i Vejle | ${site.name}` : `Arrangement og mad til fest i Vejle | ${site.name}`}
       description={
         showTable
           ? `Bestil bord eller send en forespørgsel om arrangement hos ${site.name}, Vestergade 33C, 7100 Vejle.`
-          : `Arrangement hos ${site.name}, Vestergade 33C, 7100 Vejle.`
+          : `Bestil mad til fest, firmaaften eller arrangement hos ${site.name} på Vestergade 33C i Vejle. Send en forespørgsel, så kontakter vi jer.`
       }
     >
       <main className="booking-wrap" id="indhold">

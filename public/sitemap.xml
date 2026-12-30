@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://retrohouse.dk/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://retrohouse.dk/images/Menu/hero-menu/hero-burger.jpeg</image:loc>
+      <image:title>Burger fra Retro House i Vejle</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://retrohouse.dk/images/Menu/hero-menu/shawarma.jpeg</image:loc>
+      <image:title>Classic shawarma hos Retro House</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://retrohouse.dk/images/Menu/hero-menu/3.jpeg</image:loc>
+      <image:title>Pepperonipizza hos Retro House</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://retrohouse.dk/images/logo.png</image:loc>
+      <image:title>Retro House logo</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://retrohouse.dk/arrangement</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://retrohouse.dk/privatliv</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://retrohouse.dk/cookies</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://retrohouse.dk/handelsbetingelser</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+</urlset>

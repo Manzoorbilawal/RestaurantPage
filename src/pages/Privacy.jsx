@@ -5,7 +5,7 @@ export default function Privacy() {
   return (
     <LegalArticle
       title="Privatlivspolitik"
-      description={`Privatlivspolitik for ${site.name}, Vestergade 33C, 7100 Vejle.`}
+      description={`Sådan behandler ${site.name} personoplysninger, når du besøger retrohouse.dk, kontakter os eller bestiller mad online.`}
       lede="Hos Retro House tager vi beskyttelsen af dine personoplysninger alvorligt. I denne privatlivspolitik kan du læse, hvordan vi indsamler, anvender, opbevarer og beskytter dine oplysninger, når du besøger vores hjemmeside, kontakter os eller bestiller mad online."
     >
         <LegalSection title="1. Dataansvarlig">

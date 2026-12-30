@@ -77,7 +77,7 @@ function HeroSlider() {
                 <div className="row">
                   <div className="col-md-7 col-lg-6">
                     <div className="detail-box">
-                      <h1>{slide.title}</h1>
+                      {slideIndex === 0 ? <h1>{slide.title}</h1> : <p className="slide-title">{slide.title}</p>}
                       <p>{slide.text}</p>
                       <div className="btn-box">
                         <a href={site.orderUrl} className="btn1">Bestil nu</a>
@@ -114,11 +114,12 @@ export default function Home() {
 
   return (
     <Layout
-      title={`${site.name} | Vestergade, Vejle`}
-      description="Hos Retro House får du shawarma, pizza og grillmad på Vestergade 33C i Vejle."
+      title="Shawarma, pizza og grill i Vejle | Retro House"
+      description="Retro House på Vestergade 33C i Vejle serverer shawarma, pizza og grill. Spis her, tag med, eller bestil takeaway og levering."
       hero={<HeroSlider />}
     >
-      <section className="offer_section layout_padding-bottom" id="indhold">
+      <main id="indhold">
+      <section className="offer_section layout_padding-bottom">
         <div className="offer_container">
           <div className="container">
             <div className="row">
@@ -265,6 +266,7 @@ export default function Home() {
           </div>
         </section>
       )}
+      </main>
     </Layout>
   );
 }

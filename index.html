@@ -3,17 +3,94 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Retro House | Vestergade, Vejle</title>
-    <meta name="description" content="Hos Retro House får du shawarma, pizza og grillmad på Vestergade 33C i Vejle." />
+    <title>Shawarma, pizza og grill i Vejle | Retro House</title>
+    <meta name="description" content="Retro House på Vestergade 33C i Vejle serverer shawarma, pizza og grill. Spis her, tag med, eller bestil takeaway og levering." />
+    <meta name="robots" content="index,follow" />
+    <link rel="canonical" href="https://retrohouse.dk/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="da_DK" />
+    <meta property="og:site_name" content="Retro House" />
+    <meta property="og:title" content="Shawarma, pizza og grill i Vejle | Retro House" />
+    <meta property="og:description" content="Retro House på Vestergade 33C i Vejle serverer shawarma, pizza og grill. Spis her, tag med, eller bestil takeaway og levering." />
+    <meta property="og:url" content="https://retrohouse.dk/" />
+    <meta property="og:image" content="https://retrohouse.dk/images/Menu/hero-menu/hero-burger.jpeg" />
+    <meta property="og:image:alt" content="Burger fra Retro House i Vejle" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Shawarma, pizza og grill i Vejle | Retro House" />
+    <meta name="twitter:description" content="Retro House på Vestergade 33C i Vejle serverer shawarma, pizza og grill. Spis her, tag med, eller bestil takeaway og levering." />
+    <meta name="twitter:image" content="https://retrohouse.dk/images/Menu/hero-menu/hero-burger.jpeg" />
+    <meta name="geo.region" content="DK-83" />
+    <meta name="geo.placename" content="Vejle" />
     <link rel="icon" href="/images/favicon.png" />
+    <link rel="apple-touch-icon" href="/images/logo.png" />
     <link rel="stylesheet" href="/feane/css/bootstrap.css" />
     <link rel="stylesheet" href="/feane/css/font-awesome.min.css" />
     <link rel="stylesheet" href="/feane/css/style.css" />
     <link rel="stylesheet" href="/feane/css/responsive.css" />
     <link rel="preload" as="image" href="/images/Menu/hero-menu/hero-burger.jpeg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Restaurant",
+            "@id": "https://retrohouse.dk/#restaurant",
+            "name": "Retro House",
+            "url": "https://retrohouse.dk/",
+            "image": "https://retrohouse.dk/images/Menu/hero-menu/hero-burger.jpeg",
+            "logo": "https://retrohouse.dk/images/logo.png",
+            "telephone": "+4550156161",
+            "email": "info@retrohouse.dk",
+            "servesCuisine": ["Shawarma", "Pizza", "Grill"],
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Vestergade 33C",
+              "postalCode": "7100",
+              "addressLocality": "Vejle",
+              "addressCountry": "DK"
+            },
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 55.713110,
+              "longitude": 9.536606
+            },
+            "hasMap": "https://www.google.com/maps/place/Retro+Burger/@55.7130824,9.5365814,17z",
+            "menu": "https://retrohouse.dk/#menu",
+            "acceptsReservations": false,
+            "openingHoursSpecification": [
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"],
+                "opens": "16:00",
+                "closes": "22:00"
+              },
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Friday", "Saturday"],
+                "opens": "16:00",
+                "closes": "23:00"
+              }
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://retrohouse.dk/#website",
+            "name": "Retro House",
+            "url": "https://retrohouse.dk/",
+            "inLanguage": "da-DK",
+            "publisher": { "@id": "https://retrohouse.dk/#restaurant" }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <h1>Retro House i Vejle</h1>
+      <p>Shawarma, pizza og grill på Vestergade 33C, 7100 Vejle. Telefon 50 15 61 61. Åbent mandag–torsdag 16–22 og fredag–lørdag 16–23. Søndag lukket.</p>
+      <p><a href="https://mymenu.dk/index.html?tenant=retrohouse">Bestil online</a></p>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

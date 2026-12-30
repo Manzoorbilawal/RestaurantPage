@@ -1,0 +1,13 @@
+RewriteEngine On
+
+# One public address: https://retrohouse.dk
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://retrohouse.dk%{REQUEST_URI} [L,R=301]
+
+RewriteCond %{HTTP_HOST} ^www\.retrohouse\.dk$ [NC]
+RewriteRule ^ https://retrohouse.dk%{REQUEST_URI} [L,R=301]
+
+# Serve real files (sitemap, robots, images). Send app routes to the React app.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.html [L]

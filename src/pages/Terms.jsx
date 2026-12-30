@@ -6,7 +6,7 @@ export default function Terms() {
   return (
     <LegalArticle
       title="Handelsbetingelser"
-      description={`Handelsbetingelser for ${site.name}, Vestergade 33C, 7100 Vejle.`}
+      description={`Handelsbetingelser for køb og bestilling af mad hos ${site.name} på Vestergade 33C i Vejle.`}
       lede="Disse handelsbetingelser gælder for køb og bestilling af mad hos Retro House, herunder bestillinger via vores online bestillingssystem."
     >
         <LegalSection title="1. Virksomhedsoplysninger">

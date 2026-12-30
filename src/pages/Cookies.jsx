@@ -5,7 +5,7 @@ export default function Cookies() {
   return (
     <LegalArticle
       title="Cookiepolitik"
-      description={`Cookiepolitik for ${site.name}.`}
+      description={`Cookiepolitik for ${site.name}: hvilke cookies hjemmesiden bruger, og hvordan du kan styre dem.`}
       lede="Hos Retro House ønsker vi at beskytte dit privatliv, når du besøger vores hjemmeside og benytter vores online bestillingssystem."
     >
         <LegalSection title="1. Hvad er cookies?">
