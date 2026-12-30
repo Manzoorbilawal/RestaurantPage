@@ -17,7 +17,7 @@ export default function Privacy() {
         <p>
           Telefon: <a href={site.phoneHref}>{site.phone}</a><br />
           E-mail: <a href={`mailto:${site.email}`}>{site.email}</a><br />
-          CVR-nr.: [INDSÆT CVR-NUMMER]
+          CVR-nr.: {site.cvr}
         </p>
         <p>Retro House er dataansvarlig for behandlingen af dine personoplysninger i forbindelse med vores kundekontakt og bestillinger.</p>
 

@@ -3,7 +3,7 @@ import { useLocation } from "react-router-dom";
 import Footer from "./Footer.jsx";
 import Nav from "./Nav.jsx";
 
-export default function Layout({ title, description, light = false, children }) {
+export default function Layout({ title, description, sub = false, hero = null, children }) {
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
@@ -15,9 +15,9 @@ export default function Layout({ title, description, light = false, children }) 
   }, [title, description]);
 
   useEffect(() => {
-    document.body.classList.toggle("page-light", light);
-    return () => document.body.classList.remove("page-light");
-  }, [light]);
+    document.body.classList.toggle("sub_page", sub);
+    return () => document.body.classList.remove("sub_page");
+  }, [sub]);
 
   useEffect(() => {
     if (hash) {
@@ -33,7 +33,13 @@ export default function Layout({ title, description, light = false, children }) 
   return (
     <>
       <a className="skip" href="#indhold">Spring til indhold</a>
-      <Nav />
+      <div className="hero_area">
+        <div className="bg-box">
+          <img src="/images/Menu/hero-menu/hero-burger.jpeg" alt="" />
+        </div>
+        <Nav />
+        {hero}
+      </div>
       {children}
       <Footer />
     </>

@@ -32,7 +32,7 @@ export default function Booking() {
 
   return (
     <Layout
-      light
+      sub
       title={showTable ? `Bestil bord | ${site.name}` : `Arrangement | ${site.name}`}
       description={
         showTable
@@ -144,7 +144,7 @@ export default function Booking() {
                     <input type="email" name="email" autoComplete="email" required placeholder="anders@firma.dk" />
                   </label>
                   <label className="field">Firma og CVR (valgfrit)
-                    <input type="text" name="firma" placeholder="Holm ApS, CVR 12345678" />
+                    <input type="text" name="firma" placeholder="Firmanavn og CVR" />
                   </label>
                   <label className="field">Type (firmafest, fødselsdag m.m.)
                     <input type="text" name="type" required placeholder="Firmafest" />

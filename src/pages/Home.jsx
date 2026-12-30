@@ -1,10 +1,46 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import CartIcon from "../components/CartIcon.jsx";
 import Layout from "../components/Layout.jsx";
-import MailLink from "../components/MailLink.jsx";
-import PhoneLink from "../components/PhoneLink.jsx";
-import { formatHoursLine, getOpenStatus, openingHours } from "../hours.js";
 import { site } from "../site.js";
+
+const slides = [
+  {
+    title: "God mad. Friske råvarer. Ægte smag.",
+    text: "Hos Retro House får du lækker shawarma, sprøde pizzaer og velsmagende grillmad – tilberedt med fokus på gode råvarer og masser af smag.",
+  },
+  {
+    title: "Shawarma, pizza og grill",
+    text: "Spis hos os på Vestergade i Vejle, tag maden med, eller bestil online til takeaway og levering.",
+  },
+  {
+    title: "Bestil, når sulten melder sig",
+    text: "Se menuen og bestil hos Retro House. Vi laver maden, når du er klar til at hente den eller få den leveret.",
+  },
+];
+
+const menu = [
+  { id: "pepperoni", filter: "pizza", image: "/images/Menu/hero-menu/3.jpeg", title: "Pepperoni", text: "Tomatsovs, ost og pepperoni.", alt: "Pepperonipizza med tomatsovs, ost og pepperoni" },
+  { id: "retro-pizza", filter: "pizza", image: "/images/Menu/2.jpeg", title: "Retro pizza", text: "Tomatsovs, ost og kebab.", alt: "Retro pizza med tomatsovs, ost og kebab" },
+  { id: "byg-selv", filter: "pizza", image: "/images/Menu/hero-menu/10.jpeg", title: "Byg selv pizza", text: "Tomatsovs, ost og op til 4 valgfri pizza toppings.", alt: "Byg selv pizza med skåle med valgfri toppings" },
+  { id: "smash", filter: "burger", image: "/images/Menu/hero-menu/smash.jpeg", title: "Retro Smash Burger", text: "Brioche bolle m. 150g bøf, syltede agurker, løg og hjemmelavet burger dressing.", alt: "Retro Smash Burger med ost, syltede agurker og dressing" },
+  { id: "kylling", filter: "burger", image: "/images/Menu/hero-menu/kylling.jpeg", title: "Halv Grill Kylling", text: "Halv Grill Kylling med pomfritter, salat, tomat, agurk og 2 valgfri dyppelse.", alt: "Halv grillkylling med pomfritter, tomat, agurk og salat" },
+  { id: "snackmix", filter: "burger", image: "/images/Menu/hero-menu/snackmix.jpeg", title: "Snack Mix", text: "3 stk. chili cheese tops og 3 stk. mozzarella sticks.", alt: "Snack mix med chili cheese tops og mozzarella sticks" },
+  { id: "pomfritter", filter: "burger", image: "/images/Menu/hero-menu/pomfritter.jpeg", title: "Pomfritter", text: "Lækre sprøde pomfritter med 2 valgfri dyppelse.", alt: "Sprøde pomfritter i en bakke" },
+  { id: "shawarma", filter: "shawarma", image: "/images/Menu/hero-menu/shawarma.jpeg", title: "Classic Shawarma", text: "Shawarma kød, salat, tomat, agurk og dressing.", alt: "Classic shawarma på fladbrød med kød, salat, agurk og dressing" },
+  { id: "pita", filter: "shawarma", image: "/images/Menu/hero-menu/pita.jpeg", title: "Pitabrød Shawarma", text: "Friskbagt pitabrød, shawarma kød, salat, tomat, agurk og dressing.", alt: "Pitabrød med shawarma kød, salat, tomat og løg" },
+  { id: "box", filter: "shawarma", image: "/images/Menu/hero-menu/box.jpeg", title: "Shawarma Box", text: "Shawarma kød, pomfritter, salat, tomat, agurk og dressing.", alt: "Shawarma box med kød, pomfritter, grønt og dressing" },
+  { id: "soda", filter: "drikke", image: "/images/Menu/hero-menu/soda.jpeg", title: "Sodavand 0,33 l", text: "Vælg mellem forskellige lækre sodavand til 15 kr. pr. stk.", alt: "Coca-Cola, Fanta og Faxe Kondi på dåse" },
+  { id: "redbull", filter: "drikke", image: "/images/Menu/hero-menu/redbull.jpeg", title: "Red Bull 0,25 l", text: "Kold energidrik på dåse.", alt: "Red Bull energidrik på dåse" },
+];
+
+const filters = [
+  ["*", "Alle"],
+  ["pizza", "Pizza"],
+  ["burger", "Burger og grill"],
+  ["shawarma", "Shawarma"],
+  ["drikke", "Drikke"],
+];
 
 const reviews = [
   {
@@ -21,147 +57,214 @@ const reviews = [
   },
 ];
 
-const bars = [
-  ["5", "79%", "23"],
-  ["4", "7%", "2"],
-  ["3", "3%", "1"],
-  ["2", "0%", "0"],
-  ["1", "10%", "3"],
-];
-
-export default function Home() {
-  const [openStatus, setOpenStatus] = useState(() => getOpenStatus());
+function HeroSlider() {
+  const [index, setIndex] = useState(0);
 
   useEffect(() => {
-    const update = () => setOpenStatus(getOpenStatus());
-    const timer = window.setInterval(update, 60_000);
-    window.addEventListener("visibilitychange", update);
-    return () => {
-      window.clearInterval(timer);
-      window.removeEventListener("visibilitychange", update);
-    };
+    const timer = window.setInterval(() => {
+      setIndex((value) => (value + 1) % slides.length);
+    }, 6000);
+    return () => window.clearInterval(timer);
   }, []);
+
+  return (
+    <section className="slider_section">
+      <div id="customCarousel1" className="carousel slide">
+        <div className="carousel-inner">
+          {slides.map((slide, slideIndex) => (
+            <div className={slideIndex === index ? "carousel-item active" : "carousel-item"} key={slide.title}>
+              <div className="container">
+                <div className="row">
+                  <div className="col-md-7 col-lg-6">
+                    <div className="detail-box">
+                      <h1>{slide.title}</h1>
+                      <p>{slide.text}</p>
+                      <div className="btn-box">
+                        <a href={site.orderUrl} className="btn1">Bestil nu</a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="container">
+          <ol className="carousel-indicators">
+            {slides.map((slide, slideIndex) => (
+              <li key={slide.title}>
+                <button
+                  type="button"
+                  className={slideIndex === index ? "active" : undefined}
+                  aria-label={`Vis slide ${slideIndex + 1}`}
+                  onClick={() => setIndex(slideIndex)}
+                />
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default function Home() {
+  const [filter, setFilter] = useState("*");
+  const visible = menu.filter((item) => filter === "*" || item.filter === filter);
 
   return (
     <Layout
       title={`${site.name} | Vestergade, Vejle`}
       description="Hos Retro House får du shawarma, pizza og grillmad på Vestergade 33C i Vejle."
+      hero={<HeroSlider />}
     >
-      <header className="hero" id="indhold">
-        <div className="hero-media">
-          <img src="/images/background.jpeg" alt="" />
-        </div>
-        <h1>God mad.<br />Friske råvarer.<br />Ægte smag.</h1>
-        <p>Hos Retro House får du lækker shawarma, sprøde pizzaer og velsmagende grillmad – tilberedt med fokus på gode råvarer og masser af smag.</p>
-        <div className="actions">
-          <a className="btn btn-fill" href={site.orderUrl}>Bestil mad</a>
-          {site.tableBooking && <Link className="btn" to="/arrangement">Bestil bord</Link>}
-        </div>
-      </header>
-
-      <section className="info" aria-label="Praktisk information">
-        <div>
-          <h2>Åbningstider</h2>
-          <p>
-            {openingHours.map((row) => (
-              <span key={row.label}>{formatHoursLine(row)}<br /></span>
-            ))}
-          </p>
-          <p className={openStatus.open ? "open-status is-open" : "open-status"}>{openStatus.text}</p>
-        </div>
-        <div>
-          <h2>Besøg os</h2>
-          <p>
-            {site.address[0]}<br />
-            {site.address[1]}<br />
-            <PhoneLink /><br />
-            <MailLink />
-          </p>
-        </div>
-        <div>
-          <h2>Godt at vide</h2>
-          <p>Takeaway og levering<br />Korttidsparkering i Vestergade<br />Indgang i gadeplan<br /><span className="allergen">Allergener: Spørg os ved bestilling</span></p>
-        </div>
-      </section>
-
-      <section className="about" id="om-os">
-        <div className="about-copy">
-          <h2>Om os</h2>
-          <p>Velkommen til Retro House på Vestergade i Vejle. Vi laver shawarma, pizza og grillmad med gode råvarer og fokus på smag.</p>
-          <p>Spis hos os, tag maden med hjem, eller bestil til en særlig anledning.</p>
-          <p><strong>Retro House – god mad, når sulten melder sig.</strong></p>
-        </div>
-        <img
-          className="about-photo"
-          src="/images/butik.jpg"
-          width="1024"
-          height="768"
-          alt="Retro House set udefra på Vestergade, med skiltet over vinduet og fortovsskiltet"
-        />
-      </section>
-
-      <section className="gallery" id="galleri" aria-label="Galleri">
-        <figure>
-          <img src="/images/pizza.jpg" width="1024" height="682" alt="En pizza skåret i både med peberfrugt, oliven, løg og ost" />
-          <figcaption>Lækre sprøde pizzaer</figcaption>
-        </figure>
-        <figure>
-          <img src="/images/lokalet.webp" width="1024" height="768" alt="Siddepladser ved vinduet ud mod Vestergade med høje stole og træborde" />
-          <figcaption>Hyggelige pladser ved vinduet</figcaption>
-        </figure>
-        <figure>
-          <img className="drinks" src="/images/cola.jpg" width="1000" height="600" alt="Tre dåser med cola, sprite og fanta på et træbord" />
-          <figcaption>Forfriskende drinks</figcaption>
-        </figure>
-      </section>
-
-      {site.reviews && <section className="reviews" id="anmeldelser" aria-label="Google-anmeldelser">
-        <h2>Det siger gæsterne</h2>
-        <div className="rating">
-          <div>
-            <p className="rating-score">4,4</p>
-            <p className="stars" aria-label="4,4 ud af 5 stjerner på Google"><span aria-hidden="true">★★★★<span className="star-partial">★</span></span></p>
-            <p className="rating-meta">29 anmeldelser på Google</p>
+      <section className="offer_section layout_padding-bottom" id="indhold">
+        <div className="offer_container">
+          <div className="container">
+            <div className="row">
+              <div className="col-md-6">
+                <div className="box">
+                  <div className="img-box">
+                    <img src="/images/Menu/hero-menu/smash.jpeg" alt="Retro Smash Burger med ost, syltede agurker og dressing" />
+                  </div>
+                  <div className="detail-box">
+                    <h5>Burger</h5>
+                    <h6>10% rabat med kode "RETRO10"</h6>
+                    <a href={site.orderUrl}>
+                      Bestil nu <CartIcon />
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <div className="col-md-6">
+                <div className="box">
+                  <div className="img-box">
+                    <img src="/images/Menu/hero-menu/8.jpeg" alt="Pizza med ost, champignon, løg og peberfrugt" />
+                  </div>
+                  <div className="detail-box">
+                    <h5>Pizza</h5>
+                    <h6>10% rabat med kode "RETRO10"</h6>
+                    <a href={site.orderUrl}>
+                      Bestil nu <CartIcon />
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
-          <ul className="bars">
-            {bars.map(([score, width, count]) => (
-              <li key={score}>
-                <span>{score}</span>
-                <span className="bar"><span style={{ width }}></span></span>
-                <span>{count}</span>
+        </div>
+      </section>
+
+      <section className="food_section layout_padding-bottom" id="menu">
+        <div className="container">
+          <div className="heading_container heading_center">
+            <h2>Vores menu</h2>
+          </div>
+          <ul className="filters_menu">
+            {filters.map(([value, label]) => (
+              <li key={value} className={filter === value ? "active" : undefined}>
+                <button type="button" onClick={() => setFilter(value)}>{label}</button>
               </li>
             ))}
           </ul>
-        </div>
-        <div className="review-grid">
-          {reviews.map((review) => (
-            <blockquote className="review-card" key={review.name}>
-              <p className="stars" aria-label="5 stjerner">★★★★★</p>
-              <p>{review.text}</p>
-              <p className="reviewer">{review.name} · Google</p>
-            </blockquote>
-          ))}
-        </div>
-        <p className="reviews-more">
-          <a className="btn" href={site.mapsUrl} target="_blank" rel="noopener">Se alle på Google</a>
-        </p>
-      </section>}
-
-      <section className="find" id="find-os">
-        <div className="map">
-          <iframe title={`Kort over ${site.name}, Vestergade 33C, 7100 Vejle`} src={site.mapEmbed} loading="lazy"></iframe>
-        </div>
-        <div className="find-copy">
-          <h2>Find os</h2>
-          <p>{site.address[0]}<br />{site.address[1]}</p>
-          <PhoneLink />
-          <MailLink />
-          <a className="btn" href={site.directionsUrl} target="_blank" rel="noopener">Få rutevejledning</a>
-          <h2>Arrangement</h2>
-          <p>Fest, firmaaften eller en anden anledning? Udfyld formularen, så kontakter vi jer snart for at høre mere om tidspunkt, antal og hvad I gerne vil bestille.</p>
-          <Link className="btn btn-fill" to="/arrangement#arrangement">Send en forespørgsel</Link>
+          <div className="filters-content">
+            <div className="row grid">
+              {visible.map((item) => (
+                <div className="col-sm-6 col-lg-4 all" key={item.id}>
+                  <div className="box">
+                    <div>
+                      <div className="img-box">
+                        <img src={item.image} alt={item.alt} />
+                      </div>
+                      <div className="detail-box">
+                        <h5>{item.title}</h5>
+                        <p>{item.text}</p>
+                        <div className="options">
+                          <a href={site.orderUrl} className="menu-order">Se menuen</a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="btn-box">
+            <a href={site.orderUrl}>Se hele menuen</a>
+          </div>
         </div>
       </section>
+
+      <section className="about_section layout_padding" id="om-os">
+        <div className="container">
+          <div className="row">
+            <div className="col-md-6">
+              <div className="img-box">
+                <img src="/images/about-img.png" alt="Illustration af en burger med salat, tomat, agurk og løg" />
+              </div>
+            </div>
+            <div className="col-md-6">
+              <div className="detail-box">
+                <div className="heading_container">
+                  <h2>Vi er Retro House</h2>
+                </div>
+                <p>Velkommen til Retro House på Vestergade i Vejle. Vi laver shawarma, pizza og grillmad med gode råvarer og fokus på smag.</p>
+                <p>Spis hos os, tag maden med hjem, eller bestil til en særlig anledning.</p>
+                <a href={site.orderUrl}>Bestil nu</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="book_section layout_padding" id="arrangement">
+        <div className="container">
+          <div className="heading_container">
+            <h2>Arrangement</h2>
+          </div>
+          <div className="row">
+            <div className="col-md-6">
+              <div className="form_container arrangement-cta">
+                <p>Fest, firmaaften eller en anden anledning? Udfyld formularen, så kontakter vi jer snart for at høre mere om tidspunkt, antal og hvad I gerne vil bestille.</p>
+                <div className="btn_box">
+                  <Link to="/arrangement">Send en forespørgsel</Link>
+                </div>
+              </div>
+            </div>
+            <div className="col-md-6">
+              <div className="map_container">
+                <iframe title={`Kort over ${site.name}, Vestergade 33C, 7100 Vejle`} src={site.mapEmbed} loading="lazy"></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {site.reviews && (
+        <section className="client_section layout_padding-bottom" id="anmeldelser">
+          <div className="container">
+            <div className="heading_container heading_center psudo_white_primary mb_45">
+              <h2>Det siger gæsterne</h2>
+            </div>
+            <div className="row">
+              {reviews.map((review) => (
+                <div className="col-md-6" key={review.name}>
+                  <div className="box">
+                    <div className="detail-box">
+                      <p>{review.text}</p>
+                      <h6>{review.name}</h6>
+                      <p>Google</p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <p className="reviews-more">
+              <a href={site.mapsUrl} target="_blank" rel="noopener">Se alle på Google</a>
+            </p>
+          </div>
+        </section>
+      )}
     </Layout>
   );
 }

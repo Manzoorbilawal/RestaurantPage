@@ -18,7 +18,7 @@ export default function Terms() {
         <p>
           Telefon: <a href={site.phoneHref}>{site.phone}</a><br />
           E-mail: <a href={`mailto:${site.email}`}>{site.email}</a><br />
-          CVR-nr.: [INDSÆT CVR-NUMMER]
+          CVR-nr.: {site.cvr}
         </p>
 
         </LegalSection>

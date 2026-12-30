@@ -34,7 +34,7 @@ export function LegalContact() {
 
 export default function LegalArticle({ title, description, lede, children }) {
   return (
-    <Layout light title={`${title} | ${site.name}`} description={description}>
+    <Layout sub title={`${title} | ${site.name}`} description={description}>
       <article className="legal" id="indhold">
         <h1>{title}</h1>
         <p className="updated">Senest opdateret 9. december 2026</p>

@@ -3,11 +3,12 @@ export const site = {
   tableBooking: false,
   reviews: false,
   name: "Retro House",
+  footerName: "Retro house",
   email: "info@retrohouse.dk",
   phone: "50 15 61 61",
   phoneHref: "tel:+4550156161",
   address: ["Vestergade 33C", "7100 Vejle"],
-  cvr: "12345678",
+  cvr: "29072329",
   orderUrl: "https://mymenu.dk/index.html?tenant=retrohouse",
   mapsUrl:
     "https://www.google.com/maps/place/Retro+Burger/@55.7130824,9.5365814,17z/data=!4m6!3m5!1s0x464c836ce732fb2b:0x15a06cfdca77e4f8!8m2!3d55.7130824!4d9.5365814",
