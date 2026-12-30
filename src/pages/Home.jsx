@@ -31,7 +31,7 @@ const menu = [
   { id: "pita", filter: "shawarma", image: "/images/Menu/hero-menu/pita.jpeg", title: "Pitabrød Shawarma", text: "Friskbagt pitabrød, shawarma kød, salat, tomat, agurk og dressing.", alt: "Pitabrød med shawarma kød, salat, tomat og løg" },
   { id: "box", filter: "shawarma", image: "/images/Menu/hero-menu/box.jpeg", title: "Shawarma Box", text: "Shawarma kød, pomfritter, salat, tomat, agurk og dressing.", alt: "Shawarma box med kød, pomfritter, grønt og dressing" },
   { id: "soda", filter: "drikke", image: "/images/Menu/hero-menu/soda.jpeg", title: "Sodavand 0,33 l", text: "Sluk tørsten med et udvalg af kolde sodavand.", alt: "Coca-Cola, Fanta og Faxe Kondi på dåse" },
-  { id: "redbull", filter: "drikke", image: "/images/Menu/hero-menu/redbull.jpeg", title: "Red Bull 0,25 l", text: "Kold energidrik på dåse.", alt: "Red Bull energidrik på dåse" },
+  { id: "mango", filter: "drikke", image: "/images/Menu/drik/mango.jpeg", title: "Mango 0,33 l", text: "Kold mango-drik på dåse.", alt: "Tamek mango-drik på dåse" },
 ];
 
 const filters = [
