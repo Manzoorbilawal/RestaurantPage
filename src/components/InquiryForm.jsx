@@ -2,34 +2,50 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { site } from "../site.js";
 
-const noneMissing = { fields: false, privacy: false };
+const noneMissing = { fields: false, privacy: false, phone: false };
+
+function phoneDigits(raw) {
+  let digits = String(raw ?? "").replace(/\D/g, "");
+  if (digits.startsWith("00")) digits = digits.slice(2);
+  if (digits.startsWith("45") && digits.length === 10) digits = digits.slice(2);
+  return digits;
+}
+
+function validPhone(raw) {
+  const digits = phoneDigits(raw);
+  return digits.length >= 8 && digits.length <= 15;
+}
 
 function missingState(form) {
-  const state = { fields: false, privacy: false };
+  const state = { fields: false, privacy: false, phone: false };
   for (const control of form.querySelectorAll("input, textarea, select")) {
     if (control.type === "radio" || !control.willValidate || control.validity.valid) continue;
     if (control.closest(".adr:not(.is-on)")) continue;
     if (control.name === "samtykke") state.privacy = true;
     else state.fields = true;
   }
+  const phone = form.elements.namedItem("telefon");
+  if (phone && String(phone.value || "").trim() && !validPhone(phone.value)) {
+    state.phone = true;
+    state.fields = true;
+  }
   return state;
 }
 
 function missingText(state) {
   const parts = [];
-  if (state.fields) parts.push("Udfyld de manglende felter.");
+  if (state.phone && !state.privacy && state.fields) parts.push("Skriv et gyldigt telefonnummer.");
+  else if (state.fields) parts.push("Udfyld de manglende felter.");
   if (state.privacy) parts.push("Acceptér privatlivspolitikken.");
   return parts.join(" ");
 }
 
 function hasMissing(state) {
-  return state.fields || state.privacy;
+  return state.fields || state.privacy || state.phone;
 }
 
 function phoneForEmail(raw) {
-  let digits = String(raw ?? "").replace(/\D/g, "");
-  if (digits.startsWith("00")) digits = digits.slice(2);
-  if (digits.startsWith("45") && digits.length >= 10) digits = digits.slice(-8);
+  const digits = phoneDigits(raw);
   if (digits.length !== 8) {
     return { display: String(raw ?? "").trim(), tel: "" };
   }
@@ -40,44 +56,24 @@ function phoneForEmail(raw) {
   };
 }
 
-const FIELD_LABELS = {
-  Bordbestilling: [
-    ["navn", "Navn"],
-    ["telefon", "Telefon"],
-    ["email", "E-mail"],
-    ["personer", "Antal personer"],
-    ["dato", "Dato"],
-    ["fra", "Fra"],
-    ["til", "Til"],
-    ["bemærkninger", "Bemærkninger"],
-  ],
-  Arrangement: [
-    ["navn", "Navn"],
-    ["telefon", "Telefon"],
-    ["email", "E-mail"],
-    ["firma", "Firma og CVR"],
-    ["type", "Type"],
-    ["personer", "Antal personer"],
-    ["dato", "Dato"],
-    ["tid", "Tidspunkt"],
-    ["lev", "Afhentning eller levering"],
-    ["adresse", "Leveringsadresse"],
-    ["by", "Postnr. og by"],
-    ["menu", "Menu"],
-  ],
-};
+function errorText(status) {
+  if (status === 422) return "Tjek navn, telefonnummer og e-mail, og prøv igen.";
+  if (status === 429) return "Der er sendt for mange forespørgsler. Prøv igen om lidt, eller ring på ";
+  return "Beskeden blev ikke sendt. Prøv igen, eller ring på ";
+}
 
 export default function InquiryForm({ kind, tag, submitLabel, onSuccess, children }) {
-  const [error, setError] = useState(false);
+  const [error, setError] = useState("");
   const [missing, setMissing] = useState(noneMissing);
   const [sending, setSending] = useState(false);
   const scrollAlert = useRef(false);
+  const started = useRef(Math.floor(Date.now() / 1000));
 
   useEffect(() => {
     if (!scrollAlert.current) return;
     scrollAlert.current = false;
-    document.querySelector("form.is-checked .form-error")?.scrollIntoView({ block: "nearest" });
-  }, [missing]);
+    document.querySelector("form.is-checked .form-error, form .form-error")?.scrollIntoView({ block: "nearest" });
+  }, [missing, error]);
 
   function onFormChange(event) {
     if (!hasMissing(missing)) return;
@@ -86,67 +82,63 @@ export default function InquiryForm({ kind, tag, submitLabel, onSuccess, childre
 
   async function onSubmit(event) {
     event.preventDefault();
-    const next = missingState(event.currentTarget);
+    const form = event.currentTarget;
+    const next = missingState(form);
     if (hasMissing(next)) {
       scrollAlert.current = true;
       setMissing(next);
-      setError(false);
+      setError("");
       return;
     }
     setMissing(noneMissing);
-    setError(false);
+    setError("");
     setSending(true);
-    const data = Object.fromEntries(new FormData(event.currentTarget).entries());
+    const data = Object.fromEntries(new FormData(form).entries());
+    const phone = phoneForEmail(data.telefon);
     const payload = {
-      _subject: tag || `${kind} – ${site.name}`,
-      _template: "table",
-      _captcha: "false",
-      _replyto: data.email,
-      Formular: kind,
+      website: data.website || "",
+      started: started.current,
+      formular: kind,
+      tag: tag || "",
+      navn: data.navn || "",
+      telefon: phone.display || data.telefon || "",
+      email: data.email || "",
+      firma: data.firma || "",
+      type: data.type || "",
+      personer: data.personer || "",
+      dato: data.dato || "",
+      tid: data.tid || "",
+      fra: data.fra || "",
+      til: data.til || "",
+      lev: data.lev || "",
+      adresse: data.adresse || "",
+      by: data.by || "",
+      menu: data.menu || "",
+      bemaerkninger: data.bemærkninger || "",
     };
-    if (tag) payload.Tag = tag;
-    FIELD_LABELS[kind].forEach(([key, label]) => {
-      if (!data[key]) return;
-      if (key === "telefon") {
-        const phone = phoneForEmail(data[key]);
-        payload[label] = phone.display;
-        if (phone.tel) payload["Ring op"] = phone.tel;
-        return;
-      }
-      payload[label] = data[key];
-    });
-
-    let confirmed = false;
-    const finish = () => {
-      if (confirmed) return;
-      confirmed = true;
-      setSending(false);
-      onSuccess?.();
-    };
-    const request = fetch(`https://formsubmit.co/ajax/${encodeURIComponent(site.email)}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(payload),
-      keepalive: true,
-    });
-    const timer = window.setTimeout(finish, 2000);
 
     try {
-      const response = await request;
-      window.clearTimeout(timer);
-      if (confirmed) return;
-      if (!response.ok) throw new Error("Kunne ikke sende");
-      finish();
+      const response = await fetch("/send-inquiry.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const result = await response.json().catch(() => null);
+      if (!response.ok || result?.ok !== true) {
+        setError(errorText(response.status));
+        return;
+      }
+      onSuccess?.();
     } catch {
-      window.clearTimeout(timer);
-      if (confirmed) return;
-      setError(true);
+      setError(errorText(0));
+    } finally {
       setSending(false);
     }
   }
 
   return (
     <form className={hasMissing(missing) ? "is-checked" : undefined} noValidate onSubmit={onSubmit} onChange={onFormChange}>
+      <input className="hp" type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       {children}
       <label className="check">
         <input type="checkbox" name="samtykke" required />
@@ -154,7 +146,14 @@ export default function InquiryForm({ kind, tag, submitLabel, onSuccess, childre
       </label>
       {hasMissing(missing) && <p className="form-error" role="alert">{missingText(missing)}</p>}
       {error && (
-        <p className="form-error" role="alert">Beskeden blev ikke sendt. Prøv igen, eller ring på <a href={site.phoneHref}>{site.phone}</a>.</p>
+        <p className="form-error" role="alert">
+          {error}
+          {error.includes("ring på") && (
+            <>
+              <a href={site.phoneHref}>{site.phone}</a>.
+            </>
+          )}
+        </p>
       )}
       <button className="submit" type="submit" disabled={sending}>{sending ? "Sender…" : submitLabel}</button>
     </form>

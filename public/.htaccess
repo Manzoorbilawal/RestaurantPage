@@ -1,13 +1,40 @@
 RewriteEngine On
 
+# Keep the inquiry endpoint reachable. Existing files are never rewritten.
+RewriteRule ^send-inquiry\.php$ - [L]
+
 # One public address: https://retrohouse.dk
+RewriteCond %{HTTPS} !=on
+RewriteCond %{REQUEST_METHOD} POST
+RewriteRule ^ https://retrohouse.dk%{REQUEST_URI} [L,R=308]
+
 RewriteCond %{HTTPS} !=on
 RewriteRule ^ https://retrohouse.dk%{REQUEST_URI} [L,R=301]
 
 RewriteCond %{HTTP_HOST} ^www\.retrohouse\.dk$ [NC]
+RewriteCond %{REQUEST_METHOD} POST
+RewriteRule ^ https://retrohouse.dk%{REQUEST_URI} [L,R=308]
+
+RewriteCond %{HTTP_HOST} ^www\.retrohouse\.dk$ [NC]
 RewriteRule ^ https://retrohouse.dk%{REQUEST_URI} [L,R=301]
 
-# Serve real files (sitemap, robots, images). Send app routes to the React app.
+RewriteRule ^index\.html$ https://retrohouse.dk/ [R=301,L]
+
+RewriteRule ^(arrangement|privatliv|cookies|handelsbetingelser)/$ https://retrohouse.dk/$1 [R=301,L]
+
+# Give each public route its own title, description and canonical in the first HTML response.
+RewriteRule ^arrangement$ /arrangement.html [L]
+RewriteRule ^privatliv$ /privatliv.html [L]
+RewriteRule ^cookies$ /cookies.html [L]
+RewriteRule ^handelsbetingelser$ /handelsbetingelser.html [L]
+
+# Real files stay reachable. Unknown paths are not pages.
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^ index.html [L]
+RewriteRule ^ - [R=404,L]
+
+ErrorDocument 404 /index.html
+
+<Files "send-inquiry-config.php">
+  Require all denied
+</Files>

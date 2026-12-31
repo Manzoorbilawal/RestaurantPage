@@ -1,9 +1,17 @@
 export const siteUrl = "https://retrohouse.dk";
 export const defaultImage = `${siteUrl}/images/Menu/hero-menu/hero-burger.jpeg`;
 
+export function normalizePath(path = "/") {
+  let next = path || "/";
+  if (next === "/index.html") return "/";
+  if (next.length > 1 && next.endsWith("/")) next = next.slice(0, -1);
+  return next;
+}
+
 export function absoluteUrl(path = "/") {
-  if (!path || path === "/") return `${siteUrl}/`;
-  return `${siteUrl}${path.startsWith("/") ? path : `/${path}`}`;
+  const next = normalizePath(path);
+  if (next === "/") return `${siteUrl}/`;
+  return `${siteUrl}${next.startsWith("/") ? next : `/${next}`}`;
 }
 
 function upsertMeta(attr, key, content) {

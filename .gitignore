@@ -9,6 +9,9 @@ dist/
 .env.*
 !.env.example
 
+# Simply.com SMTP password for the contact form
+public/send-inquiry-config.php
+
 # Logs
 npm-debug.log*
 yarn-debug.log*

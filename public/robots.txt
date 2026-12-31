@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /send-inquiry.php
+Disallow: /send-inquiry-config.php
+Disallow: /send-inquiry-config.example.php
 
 Sitemap: https://retrohouse.dk/sitemap.xml

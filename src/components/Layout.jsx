@@ -32,7 +32,7 @@ export default function Layout({ title, description, robots = "index,follow", su
       <a className="skip" href="#indhold">Spring til indhold</a>
       <div className="hero_area">
         <div className="bg-box">
-          <img src="/images/Menu/hero-menu/hero-burger.jpeg" alt="Burger fra Retro House i Vejle" />
+          <img src="/images/Menu/hero-menu/hero-burger.jpeg" alt="Burger fra Retro House i Vejle" width="1920" height="1097" decoding="async" />
         </div>
         <Nav />
         {hero}

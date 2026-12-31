@@ -10,6 +10,14 @@
   }
 }
 
+.hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 .skip {
   position: absolute;
   left: -999px;

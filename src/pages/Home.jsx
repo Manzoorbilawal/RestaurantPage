@@ -6,7 +6,7 @@ import { site } from "../site.js";
 
 const slides = [
   {
-    title: "God mad. Friske råvarer. Ægte smag.",
+    title: "Shawarma, pizza og grill i Vejle",
     text: "Hos Retro House får du lækker shawarma, sprøde pizzaer og velsmagende grillmad – tilberedt med fokus på gode råvarer og masser af smag.",
   },
   {
@@ -20,9 +20,9 @@ const slides = [
 ];
 
 const menu = [
-  { id: "pepperoni", filter: "pizza", image: "/images/Menu/hero-menu/3.jpeg", title: "Pepperoni", text: "Tomatsovs, ost og pepperoni.", alt: "Pepperonipizza med tomatsovs, ost og pepperoni" },
-  { id: "retro-pizza", filter: "pizza", image: "/images/Menu/2.jpeg", title: "Retro pizza", text: "Tomatsovs, ost og kebab.", alt: "Retro pizza med tomatsovs, ost og kebab" },
-  { id: "byg-selv", filter: "pizza", image: "/images/Menu/hero-menu/10.jpeg", title: "Byg selv pizza", text: "Tomatsovs, ost og op til 4 valgfri pizza toppings.", alt: "Byg selv pizza med skåle med valgfri toppings" },
+  { id: "pepperoni", filter: "pizza", image: "/images/Menu/hero-menu/pepperoni.jpeg", title: "Pepperoni", text: "Tomatsovs, ost og pepperoni.", alt: "Pepperonipizza med tomatsovs, ost og pepperoni" },
+  { id: "retro-pizza", filter: "pizza", image: "/images/Menu/retro-pizza.jpeg", title: "Retro pizza", text: "Tomatsovs, ost og kebab.", alt: "Retro pizza med tomatsovs, ost og kebab" },
+  { id: "byg-selv", filter: "pizza", image: "/images/Menu/hero-menu/byg-selv-pizza.jpeg", title: "Byg selv pizza", text: "Tomatsovs, ost og op til 4 valgfri pizza toppings.", alt: "Byg selv pizza med skåle med valgfri toppings" },
   { id: "smash", filter: "burger", image: "/images/Menu/hero-menu/smash.jpeg", title: "Retro Smash Burger", text: "Brioche bolle m. 150g bøf, syltede agurker, løg og hjemmelavet burger dressing.", alt: "Retro Smash Burger med ost, syltede agurker og dressing" },
   { id: "kylling", filter: "burger", image: "/images/Menu/hero-menu/kylling.jpeg", title: "Halv Grill Kylling", text: "Halv Grill Kylling med pomfritter, salat, tomat, agurk og 2 valgfri dyppelse.", alt: "Halv grillkylling med pomfritter, tomat, agurk og salat" },
   { id: "snackmix", filter: "burger", image: "/images/Menu/hero-menu/snackmix.jpeg", title: "Snack Mix", text: "3 stk. chili cheese tops og 3 stk. mozzarella sticks.", alt: "Snack mix med chili cheese tops og mozzarella sticks" },
@@ -126,7 +126,7 @@ export default function Home() {
               <div className="col-md-6">
                 <div className="box">
                   <div className="img-box">
-                    <img src="/images/Menu/hero-menu/smash.jpeg" alt="Retro Smash Burger med ost, syltede agurker og dressing" />
+                    <img src="/images/Menu/hero-menu/smash.jpeg" alt="Retro Smash Burger med ost, syltede agurker og dressing" loading="lazy" decoding="async" />
                   </div>
                   <div className="detail-box">
                     <h5>Burger</h5>
@@ -140,7 +140,7 @@ export default function Home() {
               <div className="col-md-6">
                 <div className="box">
                   <div className="img-box">
-                    <img src="/images/Menu/hero-menu/8.jpeg" alt="Pizza med ost, champignon, løg og peberfrugt" />
+                    <img src="/images/Menu/hero-menu/pizza-med-groent.jpeg" alt="Pizza med ost, champignon, løg og peberfrugt" loading="lazy" decoding="async" />
                   </div>
                   <div className="detail-box">
                     <h5>Pizza</h5>
@@ -159,7 +159,7 @@ export default function Home() {
       <section className="food_section layout_padding-bottom" id="menu">
         <div className="container">
           <div className="heading_container heading_center">
-            <h2>Vores menu</h2>
+            <h2>Menu hos Retro House i Vejle</h2>
           </div>
           <ul className="filters_menu">
             {filters.map(([value, label]) => (
@@ -175,7 +175,7 @@ export default function Home() {
                   <div className="box">
                     <div>
                       <div className="img-box">
-                        <img src={item.image} alt={item.alt} />
+                        <img src={item.image} alt={item.alt} loading="lazy" decoding="async" />
                       </div>
                       <div className="detail-box">
                         <h5>{item.title}</h5>
@@ -201,7 +201,7 @@ export default function Home() {
           <div className="row">
             <div className="col-md-6">
               <div className="img-box">
-                <img src="/images/about-img.png" alt="Illustration af en burger med salat, tomat, agurk og løg" />
+                <img src="/images/about-img.png" alt="Illustration af en burger med salat, tomat, agurk og løg" loading="lazy" decoding="async" />
               </div>
             </div>
             <div className="col-md-6">
