@@ -21,7 +21,7 @@ const slides = [
 
 const menu = [
   { id: "pepperoni", filter: "pizza", image: "/images/Menu/hero-menu/pepperoni.jpeg", title: "Pepperoni", text: "Tomatsovs, ost og pepperoni.", alt: "Pepperonipizza med tomatsovs, ost og pepperoni" },
-  { id: "retro-pizza", filter: "pizza", image: "/images/Menu/retro-pizza.jpeg", title: "Retro pizza", text: "Tomatsovs, ost og kebab.", alt: "Retro pizza med tomatsovs, ost og kebab" },
+  { id: "retro-pizza", filter: "pizza", image: "/images/Menu/hero-menu/retro.jpeg", title: "Retro pizza", text: "Tomatsovs, ost, kebab, salat og dressing.", alt: "Retro pizza med tomatsovs, ost, kebab, salat og dressing" },
   { id: "byg-selv", filter: "pizza", image: "/images/Menu/hero-menu/byg-selv-pizza.jpeg", title: "Byg selv pizza", text: "Tomatsovs, ost og op til 4 valgfri pizza toppings.", alt: "Byg selv pizza med skåle med valgfri toppings" },
   { id: "smash", filter: "burger", image: "/images/Menu/hero-menu/smash.jpeg", title: "Retro Smash Burger", text: "Brioche bolle m. 150g bøf, syltede agurker, løg og hjemmelavet burger dressing.", alt: "Retro Smash Burger med ost, syltede agurker og dressing" },
   { id: "kylling", filter: "burger", image: "/images/Menu/hero-menu/kylling.jpeg", title: "Halv Grill Kylling", text: "Halv Grill Kylling med pomfritter, salat, tomat, agurk og 2 valgfri dyppelse.", alt: "Halv grillkylling med pomfritter, tomat, agurk og salat" },
@@ -152,6 +152,7 @@ export default function Home() {
                 </div>
               </div>
             </div>
+            <p className="offer-note">Gælder kun ved online bestilling på retrohouse.dk. Kan ikke kombineres med andre tilbud eller rabatter.</p>
           </div>
         </div>
       </section>
@@ -160,6 +161,7 @@ export default function Home() {
         <div className="container">
           <div className="heading_container heading_center">
             <h2>Menu hos Retro House i Vejle</h2>
+            <p className="menu-note">Her er et udpluk af vores menu. Vil du se den fulde menu, skal du gå videre til bestillingssiden på MyMenu.</p>
           </div>
           <ul className="filters_menu">
             {filters.map(([value, label]) => (
